@@ -19,20 +19,20 @@ cmd="${1:-help}"
 case "$cmd" in
   init-wallets)
     echo "==> Creating coldkey & 5 hotkeys (validator + 3 blue + 1 red)..."
-    btcli wallet create --wallet.name "$WALLET_NAME" --wallet.hotkey validator_hk
-    btcli wallet new-hotkey --wallet.name "$WALLET_NAME" --wallet.hotkey blue_weak_hk
-    btcli wallet new-hotkey --wallet.name "$WALLET_NAME" --wallet.hotkey blue_local_hk
-    btcli wallet new-hotkey --wallet.name "$WALLET_NAME" --wallet.hotkey blue_sota_hk
-    btcli wallet new-hotkey --wallet.name "$WALLET_NAME" --wallet.hotkey red_adv_hk
+    btcli wallet create --wallet "$WALLET_NAME" --wallet-hotkey validator_hk --no-password
+    btcli wallet new-hotkey --wallet "$WALLET_NAME" --wallet-hotkey blue_weak_hk
+    btcli wallet new-hotkey --wallet "$WALLET_NAME" --wallet-hotkey blue_local_hk
+    btcli wallet new-hotkey --wallet "$WALLET_NAME" --wallet-hotkey blue_sota_hk
+    btcli wallet new-hotkey --wallet "$WALLET_NAME" --wallet-hotkey red_adv_hk
     echo "==> Wallet addresses (copy coldkey SS58 to Bittensor Discord #testnet-faucet):"
-    btcli wallet list --wallet.name "$WALLET_NAME"
+    btcli wallet list --wallet "$WALLET_NAME"
     ;;
 
   create-subnet)
     echo "==> Checking Finney Testnet balance..."
-    btcli wallet balance --wallet.name "$WALLET_NAME" --network "$NETWORK"
+    btcli wallet balance --wallet "$WALLET_NAME" --network "$NETWORK"
     echo "==> Registering new subnet on Finney Testnet..."
-    btcli subnets create --wallet.name "$WALLET_NAME" --wallet.hotkey validator_hk --network "$NETWORK"
+    btcli subnets create --wallet "$WALLET_NAME" --wallet-hotkey validator_hk --network "$NETWORK"
     echo "==> Save the returned NETUID and extrinsic hash, then run:"
     echo "    bash scripts/bootstrap_testnet.sh configure-subnet <NETUID>"
     ;;
@@ -40,7 +40,7 @@ case "$cmd" in
   configure-subnet)
     NETUID="${2:?Usage: $0 configure-subnet <NETUID>}"
     echo "==> Enabling CRv4 timelocked commit-reveal weights & 50/50 dual mechanisms on NetUID $NETUID..."
-    btcli sudo set --netuid "$NETUID" --param commit_reveal_weights_enabled --value true --wallet.name "$WALLET_NAME" --network "$NETWORK"
+    btcli sudo set --netuid "$NETUID" --param commit_reveal_weights_enabled --value true --wallet "$WALLET_NAME" --network "$NETWORK"
     python3 - "$NETUID" "$WALLET_NAME" "$NETWORK" <<'PY'
 import sys, bittensor as bt
 netuid, wname, net = int(sys.argv[1]), sys.argv[2], sys.argv[3]
@@ -52,10 +52,10 @@ print("SetMechanismCount result:", r)
 PY
     echo "==> Registering validator & 4 demonstration miners on NetUID $NETUID..."
     for hk in validator_hk blue_weak_hk blue_local_hk blue_sota_hk red_adv_hk; do
-      btcli subnets register --netuid "$NETUID" --wallet.name "$WALLET_NAME" --wallet.hotkey "$hk" --network "$NETWORK"
+      btcli subnets register --netuid "$NETUID" --wallet "$WALLET_NAME" --wallet-hotkey "$hk" --network "$NETWORK"
     done
     echo "==> Staking 50 tTAO to validator_hk for weight-setting permit..."
-    btcli stake add --netuid "$NETUID" --wallet.name "$WALLET_NAME" --wallet.hotkey validator_hk --amount 50 --network "$NETWORK"
+    btcli stake add --netuid "$NETUID" --wallet "$WALLET_NAME" --wallet-hotkey validator_hk --amount 50 --network "$NETWORK"
     echo "==> Done! Verify hyperparameters:"
     btcli sudo get --netuid "$NETUID" --network "$NETWORK"
     ;;
