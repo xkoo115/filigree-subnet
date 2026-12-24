@@ -1,0 +1,17 @@
+[
+  {
+    "id": "social-wash",
+    "title": "Case 1 \u00b7 Social Media Wash & C2PA Recovery",
+    "subtitle": "EXIF/C2PA stripped + 88% resize + Gaussian blur + JPEG-50 recompression"
+  },
+  {
+    "id": "local-tamper",
+    "title": "Case 2 \u00b7 Local AI Splice & Pixel Tamper Heatmap",
+    "subtitle": "Feathered local subject replacement detected at pixel level while background preserves 64-bit ID"
+  },
+  {
+    "id": "red-blue-duel",
+    "title": "Case 3 \u00b7 Red vs Blue Adversarial Duel",
+    "subtitle": "Usability-preserving frequency attack (SSIM > 0.94) collapses DWT-DCT while SOTA Blue holds"
+  }
+]

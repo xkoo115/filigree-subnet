@@ -1,0 +1,16 @@
+{
+  "network": "finney-testnet",
+  "status": "ready-for-registration",
+  "netuid": null,
+  "crv4_enabled": true,
+  "mechanism_count": 2,
+  "mechanism_split": [
+    50,
+    50
+  ],
+  "evm_registry_contract": null,
+  "evm_chain_id": 945,
+  "drand_chain": "quicknet",
+  "drand_latest_round": 35100496,
+  "note": "Run scripts/bootstrap_testnet.sh after funding tTAO from Bittensor Discord faucet to populate live NetUID & tx hashes."
+}

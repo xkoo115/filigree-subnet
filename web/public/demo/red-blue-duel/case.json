@@ -1,0 +1,312 @@
+{
+  "id": "red-blue-duel",
+  "title": "Case 3 \u00b7 Red vs Blue Adversarial Duel",
+  "subtitle": "Usability-preserving frequency attack (SSIM > 0.94) collapses DWT-DCT while SOTA Blue holds",
+  "license": "CC0 1.0 Public Domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Man_biking_on_Recife_city.jpg",
+  "watermarker": "trustmark_q",
+  "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+  "drand_round": 35100496,
+  "images": {
+    "original": "/demo/red-blue-duel/original.jpg",
+    "watermarked": "/demo/red-blue-duel/watermarked.png",
+    "attacked": "/demo/red-blue-duel/attacked.jpg",
+    "residual": "/demo/red-blue-duel/residual.png",
+    "tamper_heatmap": null
+  },
+  "payload_hex": "0x362F17895F4B856D",
+  "decoded_hex": "0x362F17895F4B856D",
+  "bits_true": "0011011000101111000101111000100101011111010010111000010101101101",
+  "bits_decoded": "0011011000101111000101111000100101011111010010111000010101101101",
+  "metrics": {
+    "psnr": 41.49,
+    "ssim": 0.9966,
+    "lpips": 0.0041,
+    "attack_psnr": 31.94,
+    "attack_ssim": 0.9561,
+    "clean_bit_accuracy": 1.0,
+    "bit_accuracy": 1.0,
+    "ber": 0.0,
+    "bits_recovered": 64,
+    "iou": null,
+    "decode_ms": 16.1,
+    "detected": true
+  },
+  "duel_comparison": [
+    {
+      "miner": "Blue-0 (DWT-DCT Weak)",
+      "psnr": 45.77,
+      "ssim": 0.995,
+      "post_attack_bit_acc": 0.4375,
+      "detected": false
+    },
+    {
+      "miner": "Blue-1 (TrustMark Q SOTA)",
+      "psnr": 41.49,
+      "ssim": 0.9966,
+      "post_attack_bit_acc": 1.0,
+      "detected": true
+    },
+    {
+      "miner": "Blue-2 (Filigree Localized)",
+      "psnr": 39.74,
+      "ssim": 0.9783,
+      "post_attack_bit_acc": 0.9844,
+      "detected": true
+    }
+  ],
+  "attack": {
+    "name": "red_freq_erasure",
+    "params": {
+      "jpeg_q": 74,
+      "blur_sigma": 0.35,
+      "noise_std": 0.8,
+      "psnr": 31.942,
+      "ssim": 0.9561
+    }
+  },
+  "waveform": [
+    {
+      "freq": 1,
+      "watermark": 1.0,
+      "attack": 0.9801
+    },
+    {
+      "freq": 2,
+      "watermark": 0.865,
+      "attack": 0.6295
+    },
+    {
+      "freq": 3,
+      "watermark": 0.8792,
+      "attack": 0.5282
+    },
+    {
+      "freq": 4,
+      "watermark": 0.8165,
+      "attack": 0.5104
+    },
+    {
+      "freq": 5,
+      "watermark": 0.5171,
+      "attack": 0.4946
+    },
+    {
+      "freq": 6,
+      "watermark": 0.3276,
+      "attack": 0.4898
+    },
+    {
+      "freq": 7,
+      "watermark": 0.1922,
+      "attack": 0.4779
+    },
+    {
+      "freq": 8,
+      "watermark": 0.1214,
+      "attack": 0.4958
+    },
+    {
+      "freq": 9,
+      "watermark": 0.0825,
+      "attack": 0.4891
+    },
+    {
+      "freq": 10,
+      "watermark": 0.0555,
+      "attack": 0.5064
+    },
+    {
+      "freq": 11,
+      "watermark": 0.0435,
+      "attack": 0.5137
+    },
+    {
+      "freq": 12,
+      "watermark": 0.0371,
+      "attack": 0.5395
+    },
+    {
+      "freq": 13,
+      "watermark": 0.0315,
+      "attack": 0.5442
+    },
+    {
+      "freq": 14,
+      "watermark": 0.029,
+      "attack": 0.579
+    },
+    {
+      "freq": 15,
+      "watermark": 0.0265,
+      "attack": 0.6452
+    },
+    {
+      "freq": 16,
+      "watermark": 0.0279,
+      "attack": 0.7231
+    },
+    {
+      "freq": 17,
+      "watermark": 0.0303,
+      "attack": 0.8092
+    },
+    {
+      "freq": 18,
+      "watermark": 0.0318,
+      "attack": 0.9169
+    },
+    {
+      "freq": 19,
+      "watermark": 0.0289,
+      "attack": 0.981
+    },
+    {
+      "freq": 20,
+      "watermark": 0.0228,
+      "attack": 1.0
+    },
+    {
+      "freq": 21,
+      "watermark": 0.0248,
+      "attack": 0.9224
+    },
+    {
+      "freq": 22,
+      "watermark": 0.0221,
+      "attack": 0.8696
+    },
+    {
+      "freq": 23,
+      "watermark": 0.0181,
+      "attack": 0.8016
+    },
+    {
+      "freq": 24,
+      "watermark": 0.0153,
+      "attack": 0.7454
+    },
+    {
+      "freq": 25,
+      "watermark": 0.0137,
+      "attack": 0.694
+    },
+    {
+      "freq": 26,
+      "watermark": 0.0126,
+      "attack": 0.6655
+    },
+    {
+      "freq": 27,
+      "watermark": 0.0116,
+      "attack": 0.6184
+    },
+    {
+      "freq": 28,
+      "watermark": 0.0107,
+      "attack": 0.5918
+    },
+    {
+      "freq": 29,
+      "watermark": 0.0098,
+      "attack": 0.5593
+    },
+    {
+      "freq": 30,
+      "watermark": 0.0091,
+      "attack": 0.558
+    },
+    {
+      "freq": 31,
+      "watermark": 0.0088,
+      "attack": 0.5617
+    },
+    {
+      "freq": 32,
+      "watermark": 0.0084,
+      "attack": 0.5728
+    },
+    {
+      "freq": 33,
+      "watermark": 0.008,
+      "attack": 0.5705
+    },
+    {
+      "freq": 34,
+      "watermark": 0.008,
+      "attack": 0.5949
+    },
+    {
+      "freq": 35,
+      "watermark": 0.0077,
+      "attack": 0.6012
+    },
+    {
+      "freq": 36,
+      "watermark": 0.0072,
+      "attack": 0.6155
+    },
+    {
+      "freq": 37,
+      "watermark": 0.007,
+      "attack": 0.6263
+    },
+    {
+      "freq": 38,
+      "watermark": 0.0067,
+      "attack": 0.6494
+    },
+    {
+      "freq": 39,
+      "watermark": 0.0067,
+      "attack": 0.6618
+    },
+    {
+      "freq": 40,
+      "watermark": 0.0065,
+      "attack": 0.6784
+    },
+    {
+      "freq": 41,
+      "watermark": 0.0065,
+      "attack": 0.6866
+    },
+    {
+      "freq": 42,
+      "watermark": 0.0064,
+      "attack": 0.6919
+    },
+    {
+      "freq": 43,
+      "watermark": 0.0064,
+      "attack": 0.7088
+    },
+    {
+      "freq": 44,
+      "watermark": 0.0063,
+      "attack": 0.714
+    },
+    {
+      "freq": 45,
+      "watermark": 0.0062,
+      "attack": 0.7186
+    },
+    {
+      "freq": 46,
+      "watermark": 0.0061,
+      "attack": 0.7272
+    },
+    {
+      "freq": 47,
+      "watermark": 0.0061,
+      "attack": 0.7294
+    },
+    {
+      "freq": 48,
+      "watermark": 0.006,
+      "attack": 0.7466
+    }
+  ],
+  "generated_by": "filigree demo build-cases @ dev",
+  "generated_at": "2026-12-24T09:34:17.075090+00:00"
+}

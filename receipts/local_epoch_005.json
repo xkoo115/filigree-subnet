@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "epoch": 5,
+  "network": "local-sim",
+  "netuid": null,
+  "block": null,
+  "crv4_enabled": true,
+  "mechanism_split": [
+    0.5,
+    0.5
+  ],
+  "drand": {
+    "round": 35100491,
+    "randomness": "2be4fea7740a397b346e002f2bfdb82f85ae265eaf205810e3bb408af8329a46",
+    "signature": "",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "source": "synthetic-local"
+  },
+  "payload_hex": "0xF3ED70017CCDF0C4",
+  "metrics_backend": "rust",
+  "verifier_latency_ms": 2.314,
+  "blue_max_decode_ms": 100.0,
+  "blue_miners": [
+    {
+      "uid": 1,
+      "hotkey": "5BlueWeakDwtDct0000000000000000000000000000000001",
+      "mechid": 0,
+      "model": "dwtdct",
+      "decoder_bundle_hash": "1a42c51c116017be80156fed6994f3d91cefc6f94f0f4776473ccabab2408c36",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 44.796,
+        "ssim": 0.995141,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 1.776,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 0.984375,
+          "crop30": 0.484375,
+          "gaussian_blur": 1.0,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 0.3125,
+          "5": 1.0
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 1,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.79375,
+        "r_adv": 0.338374,
+        "l_tamper": 0.0,
+        "q_bonus": 0.6796,
+        "raw_score": 0.481122,
+        "sybil_factor": 1.0,
+        "final_score": 0.481122
+      }
+    },
+    {
+      "uid": 2,
+      "hotkey": "5BlueLocalTamper000000000000000000000000000000002",
+      "mechid": 0,
+      "model": "filigree_local",
+      "decoder_bundle_hash": "da8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
+      "supports_localization": true,
+      "metrics": {
+        "psnr": 39.3125,
+        "ssim": 0.981055,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 1.686,
+        "clean_bit_acc": 0.84375,
+        "waves_bit_accs": {
+          "jpeg50": 0.75,
+          "crop30": 0.484375,
+          "gaussian_blur": 0.8125,
+          "resize75": 0.8125,
+          "color_jitter": 0.8125
+        },
+        "adv_bit_accs": {
+          "4": 0.828125,
+          "5": 0.6875
+        },
+        "tamper_iou": 0.458547,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 2,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.475,
+        "r_adv": 0.561082,
+        "l_tamper": 0.458547,
+        "q_bonus": 0.13125,
+        "raw_score": 0.47259,
+        "sybil_factor": 1.0,
+        "final_score": 0.47259
+      }
+    },
+    {
+      "uid": 3,
+      "hotkey": "5BlueTrustMarkQ0000000000000000000000000000000003",
+      "mechid": 0,
+      "model": "trustmark_q",
+      "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 42.1297,
+        "ssim": 0.994266,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 11.036,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 1.0,
+          "crop30": 1.0,
+          "gaussian_blur": 1.0,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 1.0,
+          "5": 1.0
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 3,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 1.0,
+        "r_adv": 1.0,
+        "l_tamper": 0.0,
+        "q_bonus": 0.41297,
+        "raw_score": 0.791297,
+        "sybil_factor": 1.0,
+        "final_score": 0.791297
+      }
+    }
+  ],
+  "red_miners": [
+    {
+      "uid": 4,
+      "hotkey": "5RedFreqErasure0000000000000000000000000000000004",
+      "mechid": 1,
+      "model": "red_freq_erasure",
+      "params": {
+        "jpeg_q": 65,
+        "blur_sigma": 0.45,
+        "noise_std": 1.2
+      },
+      "metrics": {
+        "psnr": 39.1057,
+        "ssim": 0.990166,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 1.0,
+          "2": 0.03125,
+          "3": 0.0
+        },
+        "novelty": 1.0,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 4,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 0.196904,
+        "stealth": 0.90166,
+        "novelty": 1.0,
+        "final_score": 0.373093
+      }
+    },
+    {
+      "uid": 5,
+      "hotkey": "5RedWavesCompos0000000000000000000000000000000005",
+      "mechid": 1,
+      "model": "red_waves_composite",
+      "params": {
+        "bilateral": true,
+        "jpeg_q": 62,
+        "psnr": 30.971,
+        "ssim": 0.9626
+      },
+      "metrics": {
+        "psnr": 30.8952,
+        "ssim": 0.95858,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 0.0,
+          "2": 0.3125,
+          "3": 0.0
+        },
+        "novelty": 0.991639,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 5,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 0.071936,
+        "stealth": 0.5858,
+        "novelty": 0.991639,
+        "final_score": 0.198726
+      }
+    }
+  ],
+  "prior_red_weights": {
+    "4": 0.389052,
+    "5": 0.198972
+  },
+  "prior_blue_scores": {
+    "1": 0.45018,
+    "2": 0.495894,
+    "3": 0.787209
+  },
+  "weights": {
+    "blue": {
+      "mechid": 0,
+      "uids": [
+        1,
+        2,
+        3
+      ],
+      "float": [
+        0.27571319,
+        0.27082382,
+        0.45346299
+      ],
+      "u16": [
+        18069,
+        17748,
+        29718
+      ]
+    },
+    "red": {
+      "mechid": 1,
+      "uids": [
+        4,
+        5
+      ],
+      "float": [
+        0.65246695,
+        0.34753305
+      ],
+      "u16": [
+        42759,
+        22776
+      ]
+    }
+  },
+  "on_chain": {},
+  "git_commit": "uncommitted",
+  "created_at": "2026-12-24T09:34:25.344882+00:00"
+}

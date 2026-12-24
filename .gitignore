@@ -1,0 +1,16 @@
+.private/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+target/
+node_modules/
+.next/
+out/
+*.egg-info/
+.DS_Store
+._*
+wallets/
+.env
+*.key
+models/cache/

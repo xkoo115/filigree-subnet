@@ -1,0 +1,20 @@
+[package]
+name = "filigree-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deterministic Rust verification core (PSNR, SSIM, BER, IoU, SHA-256, cosine similarity) for the Filigree Bittensor subnet"
+
+[lib]
+name = "filigree_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
+numpy = "0.23"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

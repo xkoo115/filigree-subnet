@@ -1,0 +1,291 @@
+{
+  "id": "local-tamper",
+  "title": "Case 2 \u00b7 Local AI Splice & Pixel Tamper Heatmap",
+  "subtitle": "Feathered local subject replacement detected at pixel level while background preserves 64-bit ID",
+  "license": "CC0 1.0 Public Domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Official_podiums_at_Marienborg_1.jpg",
+  "watermarker": "filigree_local",
+  "decoder_bundle_hash": "da8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
+  "drand_round": 35100496,
+  "images": {
+    "original": "/demo/local-tamper/original.jpg",
+    "watermarked": "/demo/local-tamper/watermarked.png",
+    "attacked": "/demo/local-tamper/attacked.jpg",
+    "residual": "/demo/local-tamper/residual.png",
+    "tamper_heatmap": "/demo/local-tamper/heatmap.png"
+  },
+  "payload_hex": "0xD65F51EEFFB39328",
+  "decoded_hex": "0xD65F51EEFFB39328",
+  "bits_true": "1101011001011111010100011110111011111111101100111001001100101000",
+  "bits_decoded": "1101011001011111010100011110111011111111101100111001001100101000",
+  "metrics": {
+    "psnr": 41.34,
+    "ssim": 0.9638,
+    "lpips": 0.0444,
+    "attack_psnr": 21.93,
+    "attack_ssim": 0.8898,
+    "clean_bit_accuracy": 1.0,
+    "bit_accuracy": 1.0,
+    "ber": 0.0,
+    "bits_recovered": 64,
+    "iou": 0.8969,
+    "decode_ms": 6.05,
+    "detected": true
+  },
+  "attack": {
+    "name": "local_ai_splice",
+    "params": {
+      "box_frac": [
+        0.56,
+        0.22,
+        0.86,
+        0.8
+      ],
+      "tampered_area_pct": 16.09
+    }
+  },
+  "waveform": [
+    {
+      "freq": 1,
+      "watermark": 0.4515,
+      "attack": 1.0
+    },
+    {
+      "freq": 2,
+      "watermark": 0.2252,
+      "attack": 0.2976
+    },
+    {
+      "freq": 3,
+      "watermark": 0.1588,
+      "attack": 0.1561
+    },
+    {
+      "freq": 4,
+      "watermark": 0.134,
+      "attack": 0.1111
+    },
+    {
+      "freq": 5,
+      "watermark": 0.1206,
+      "attack": 0.0927
+    },
+    {
+      "freq": 6,
+      "watermark": 0.1367,
+      "attack": 0.084
+    },
+    {
+      "freq": 7,
+      "watermark": 0.1543,
+      "attack": 0.0719
+    },
+    {
+      "freq": 8,
+      "watermark": 0.2039,
+      "attack": 0.0615
+    },
+    {
+      "freq": 9,
+      "watermark": 0.2868,
+      "attack": 0.0528
+    },
+    {
+      "freq": 10,
+      "watermark": 0.4829,
+      "attack": 0.0477
+    },
+    {
+      "freq": 11,
+      "watermark": 0.6195,
+      "attack": 0.0411
+    },
+    {
+      "freq": 12,
+      "watermark": 0.6182,
+      "attack": 0.0397
+    },
+    {
+      "freq": 13,
+      "watermark": 0.7394,
+      "attack": 0.0328
+    },
+    {
+      "freq": 14,
+      "watermark": 0.6752,
+      "attack": 0.0348
+    },
+    {
+      "freq": 15,
+      "watermark": 0.8133,
+      "attack": 0.0287
+    },
+    {
+      "freq": 16,
+      "watermark": 1.0,
+      "attack": 0.0241
+    },
+    {
+      "freq": 17,
+      "watermark": 0.7738,
+      "attack": 0.0223
+    },
+    {
+      "freq": 18,
+      "watermark": 0.7313,
+      "attack": 0.0184
+    },
+    {
+      "freq": 19,
+      "watermark": 0.8437,
+      "attack": 0.0164
+    },
+    {
+      "freq": 20,
+      "watermark": 0.9375,
+      "attack": 0.0151
+    },
+    {
+      "freq": 21,
+      "watermark": 0.91,
+      "attack": 0.0141
+    },
+    {
+      "freq": 22,
+      "watermark": 0.8692,
+      "attack": 0.0137
+    },
+    {
+      "freq": 23,
+      "watermark": 0.7409,
+      "attack": 0.0127
+    },
+    {
+      "freq": 24,
+      "watermark": 0.7028,
+      "attack": 0.0114
+    },
+    {
+      "freq": 25,
+      "watermark": 0.7138,
+      "attack": 0.0111
+    },
+    {
+      "freq": 26,
+      "watermark": 0.5681,
+      "attack": 0.0092
+    },
+    {
+      "freq": 27,
+      "watermark": 0.6019,
+      "attack": 0.0092
+    },
+    {
+      "freq": 28,
+      "watermark": 0.5008,
+      "attack": 0.0095
+    },
+    {
+      "freq": 29,
+      "watermark": 0.5484,
+      "attack": 0.0082
+    },
+    {
+      "freq": 30,
+      "watermark": 0.4606,
+      "attack": 0.0088
+    },
+    {
+      "freq": 31,
+      "watermark": 0.4049,
+      "attack": 0.0078
+    },
+    {
+      "freq": 32,
+      "watermark": 0.3647,
+      "attack": 0.0071
+    },
+    {
+      "freq": 33,
+      "watermark": 0.3132,
+      "attack": 0.0071
+    },
+    {
+      "freq": 34,
+      "watermark": 0.3343,
+      "attack": 0.0062
+    },
+    {
+      "freq": 35,
+      "watermark": 0.2709,
+      "attack": 0.006
+    },
+    {
+      "freq": 36,
+      "watermark": 0.2132,
+      "attack": 0.0057
+    },
+    {
+      "freq": 37,
+      "watermark": 0.2011,
+      "attack": 0.0058
+    },
+    {
+      "freq": 38,
+      "watermark": 0.1679,
+      "attack": 0.0055
+    },
+    {
+      "freq": 39,
+      "watermark": 0.1714,
+      "attack": 0.0054
+    },
+    {
+      "freq": 40,
+      "watermark": 0.1645,
+      "attack": 0.0051
+    },
+    {
+      "freq": 41,
+      "watermark": 0.1527,
+      "attack": 0.0049
+    },
+    {
+      "freq": 42,
+      "watermark": 0.1511,
+      "attack": 0.0046
+    },
+    {
+      "freq": 43,
+      "watermark": 0.1452,
+      "attack": 0.0044
+    },
+    {
+      "freq": 44,
+      "watermark": 0.1451,
+      "attack": 0.0041
+    },
+    {
+      "freq": 45,
+      "watermark": 0.1378,
+      "attack": 0.004
+    },
+    {
+      "freq": 46,
+      "watermark": 0.142,
+      "attack": 0.0038
+    },
+    {
+      "freq": 47,
+      "watermark": 0.1346,
+      "attack": 0.0037
+    },
+    {
+      "freq": 48,
+      "watermark": 0.1255,
+      "attack": 0.0034
+    }
+  ],
+  "generated_by": "filigree demo build-cases @ dev",
+  "generated_at": "2026-12-24T09:34:17.075090+00:00"
+}

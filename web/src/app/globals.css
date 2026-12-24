@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #090B10;
+  color: #E8EEF9;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.obsidian-card {
+  background: linear-gradient(180deg, rgba(17, 21, 32, 0.92) 0%, rgba(11, 14, 22, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.cyan-glow {
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.25), inset 0 0 0 1px rgba(0, 229, 255, 0.35);
+}
+
+.crimson-glow {
+  box-shadow: 0 0 24px rgba(255, 59, 92, 0.25), inset 0 0 0 1px rgba(255, 59, 92, 0.35);
+}
+
+.forensic-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.8s ease-in-out infinite;
+}
