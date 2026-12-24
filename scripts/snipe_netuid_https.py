@@ -35,9 +35,9 @@ def load_keypair_from_wallet(wallet_name: str, hotkey_name: str | None = None) -
     return Keypair.create_from_mnemonic(data["secretPhrase"], ss58_format=42)
 
 
-def submit_call(si: SubstrateInterface, kp: Keypair, mod: str, fn: str, params: dict) -> str:
+def submit_call(si: SubstrateInterface, kp: Keypair, mod: str, fn: str, params: dict, tip: int = 0) -> str:
     call = si.compose_call(call_module=mod, call_function=fn, call_params=params)
-    ext = si.create_signed_extrinsic(call=call, keypair=kp)
+    ext = si.create_signed_extrinsic(call=call, keypair=kp, tip=tip)
     rec = si.submit_extrinsic(ext, wait_for_inclusion=False)
     return str(rec.extrinsic_hash)
 
@@ -90,27 +90,46 @@ def main() -> None:
                 time.sleep(sleep_s)
                 continue
 
-            if rem > 1:
-                time.sleep(max(4, (rem - 1) * 10))
+            if rem > 2:
+                time.sleep(max(4, (rem - 2) * 10))
                 continue
 
-            # Window is open (or 1 block away): submit register_network!
-            print(f"  -> Submitting register_network at block #{blk}...", flush=True)
+            # Pre-sign register_network with 0.01 tTAO priority tip when <= 2 blocks remain!
             bal_before = int(si.query("System", "Account", [cold_kp.ss58_address]).value["data"]["free"])
-            time.sleep(1.0)
+            call = si.compose_call(
+                call_module="SubtensorModule",
+                call_function="register_network",
+                call_params={"hotkey": hotkeys["validator_hk"]},
+            )
+            pre_ext = si.create_signed_extrinsic(call=call, keypair=cold_kp, tip=10_000_000)
+            print(f"  -> Pre-signed register_network (tip=0.01 tTAO); waiting tightly for block #{unlock_blk}...", flush=True)
+
+            # Wait tightly until blk >= unlock_blk (block header poll every 0.8s)
+            while True:
+                blk = int(si.get_block_header()["header"]["number"])
+                if blk >= unlock_blk:
+                    break
+                time.sleep(0.8)
+
+            # Fire immediately on the exact unlock block!
+            print(f"  -> UNLOCK BLOCK #{blk} REACHED! Blasting pre-signed register_network...", flush=True)
             try:
-                reg_tx = submit_call(
-                    si,
-                    cold_kp,
-                    "SubtensorModule",
-                    "register_network",
-                    {"hotkey": hotkeys["validator_hk"]},
-                )
+                rec = si.submit_extrinsic(pre_ext, wait_for_inclusion=False)
+                reg_tx = str(rec.extrinsic_hash)
                 print(f"  -> Submitted register_network! tx={reg_tx}", flush=True)
             except Exception as exc:
-                print(f"  -> Submit rejected ({exc}); waiting 6s...", flush=True)
-                time.sleep(6)
-                continue
+                print(f"  -> Submit rejected ({exc}); retrying 1s later...", flush=True)
+                time.sleep(1.0)
+                try:
+                    reg_tx = submit_call(
+                        si, cold_kp, "SubtensorModule", "register_network",
+                        {"hotkey": hotkeys["validator_hk"]}, tip=10_000_000,
+                    )
+                    print(f"  -> Retry submitted! tx={reg_tx}", flush=True)
+                except Exception as exc2:
+                    print(f"  -> Retry rejected ({exc2}); waiting for next slot...", flush=True)
+                    time.sleep(12)
+                    continue
 
             # Wait for inclusion & discover our NetUID
             time.sleep(18)

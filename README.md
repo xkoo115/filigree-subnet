@@ -12,7 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://filigree-subnet.vercel.app/"><img src="https://img.shields.io/badge/Live_Dashboard-filigree--subnet.vercel.app-00E5FF?style=flat-square&logo=vercel" alt="Live Forensics Dashboard" /></a>
+  <a href="https://filigree-subnet.vercel.app/"><img src="https://img.shields.io/badge/Live_Explorer-filigree--subnet.vercel.app-00E5FF?style=flat-square&logo=vercel" alt="Live Forensics Dashboard" /></a>
+  <a href="https://youtu.be/5Yy-TyuHIQM"><img src="https://img.shields.io/badge/Demo_Video-YouTube_2m50s-FF3B5C?style=flat-square&logo=youtube" alt="Demo Video" /></a>
   <a href="#7-one-command-judge-verification"><img src="https://img.shields.io/badge/Verifier_Core-Rust_0.91ms-00E5FF?style=flat-square&logo=rust" alt="Rust Verifier Core" /></a>
   <a href="#6-1212-anti-gaming-proof-suite"><img src="https://img.shields.io/badge/Anti--Gaming_Proofs-12%2F12_PASS-10B981?style=flat-square" alt="12/12 Anti-Gaming Pass" /></a>
   <a href="#4-protocol-design--5050-dual-mechanism-scoring"><img src="https://img.shields.io/badge/Bittensor_v11-50%2F50_Blue%2FRed_+_CRv4-FF3B5C?style=flat-square" alt="Bittensor v11 Dual Mech" /></a>
@@ -21,7 +22,8 @@
 </p>
 
 <p align="center">
-  <strong>Live Forensic Dashboard:</strong> <a href="https://filigree-subnet.vercel.app/">https://filigree-subnet.vercel.app/</a>
+  <strong>Live Explorer &amp; Gateway UI:</strong> <a href="https://filigree-subnet.vercel.app/">https://filigree-subnet.vercel.app/</a> &nbsp;·&nbsp;
+  <strong>Demo Video (2m50s, 1080p):</strong> <a href="https://youtu.be/5Yy-TyuHIQM">https://youtu.be/5Yy-TyuHIQM</a>
 </p>
 
 > **Filigree** (from French *filigrane* — the invisible security watermark woven into banknote fibers) is a **Bittensor v11 dual-mechanism adversarial subnet** built for the **2026 Bittensor Global Hackathon (Track 1: Build a Subnet)**.
