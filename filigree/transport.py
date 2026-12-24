@@ -12,7 +12,7 @@ import uuid
 from typing import Optional
 
 import httpx
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 
 from filigree.antigaming import make_commit_hash
 from filigree.attacks import RedMiner
@@ -48,11 +48,38 @@ def sign_request_headers(wallet, body: bytes) -> dict:
     }
 
 
+def verify_request_headers(
+    body: bytes,
+    hotkey_ss58: Optional[str],
+    timestamp_ms: Optional[str],
+    nonce: Optional[str],
+    signature_hex: Optional[str],
+    *,
+    max_skew_ms: int = 60_000,
+) -> bool:
+    """Verify sr25519 hotkey signature and anti-replay timestamp window on incoming Axon requests."""
+    if not (hotkey_ss58 and timestamp_ms and nonce and signature_hex):
+        return False
+    try:
+        ts = int(timestamp_ms)
+        if abs(int(time.time() * 1000) - ts) > max_skew_ms:
+            return False
+        from substrateinterface import Keypair
+
+        kp = Keypair(ss58_address=hotkey_ss58)
+        msg = canonical_signing_bytes(hotkey_ss58, ts, nonce, body)
+        sig = bytes.fromhex(signature_hex.removeprefix("0x"))
+        return bool(kp.verify(msg, sig))
+    except Exception:
+        return False
+
+
 def build_blue_miner_app(
     watermarker: Watermarker,
     *,
     miner_uid: int,
     hotkey_ss58: str,
+    require_auth: bool = False,
 ) -> FastAPI:
     """Create a FastAPI Axon server for a Blue Team miner (mechid=0)."""
     app = FastAPI(title=f"Filigree Blue Miner ({watermarker.name})", version="0.1.0")
@@ -69,7 +96,20 @@ def build_blue_miner_app(
         )
 
     @app.post("/v1/blue/embed", response_model=BlueEmbedResponse)
-    def embed(req: BlueEmbedRequest) -> BlueEmbedResponse:
+    async def embed(
+        req: BlueEmbedRequest,
+        request: Request,
+        x_filigree_hotkey: Optional[str] = Header(default=None),
+        x_filigree_timestamp: Optional[str] = Header(default=None),
+        x_filigree_nonce: Optional[str] = Header(default=None),
+        x_filigree_signature: Optional[str] = Header(default=None),
+    ) -> BlueEmbedResponse:
+        if require_auth:
+            raw = await request.body()
+            if not verify_request_headers(
+                raw, x_filigree_hotkey, x_filigree_timestamp, x_filigree_nonce, x_filigree_signature
+            ):
+                raise HTTPException(status_code=401, detail="Invalid or expired Bittensor hotkey signature")
         t0 = time.perf_counter()
         img = decode_image_b64(req.image_png_b64)
         bits = hex_to_bits(req.payload_hex, length=64)

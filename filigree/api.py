@@ -120,6 +120,8 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=503, detail="FiligreeRegistry.sol address not configured")
         try:
             pid = int(payload_hex.strip().replace("_", ""), 16)
+            if not (0 <= pid < (1 << 64)):
+                raise ValueError("Payload ID out of uint64 range")
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=f"Invalid 64-bit hex payload: {exc}")
         client = FiligreeRegistryClient.connect(
@@ -141,8 +143,14 @@ def create_app() -> FastAPI:
         raw = await file.read()
         if len(raw) > 15 * 1024 * 1024:
             raise HTTPException(status_code=413, detail="Image exceeds 15 MB limit")
-        img = decode_image_bytes(raw)
-        wm = _get_wm(model)
+        try:
+            img = decode_image_bytes(raw)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid image file: {exc}")
+        try:
+            wm = _get_wm(model)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
         try:
             beacon = fetch_drand_beacon(timeout=4.0)
         except Exception:
@@ -178,8 +186,14 @@ def create_app() -> FastAPI:
         raw = await file.read()
         if len(raw) > 15 * 1024 * 1024:
             raise HTTPException(status_code=413, detail="Image exceeds 15 MB limit")
-        img = decode_image_bytes(raw)
-        wm = _get_wm(model)
+        try:
+            img = decode_image_bytes(raw)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid image file: {exc}")
+        try:
+            wm = _get_wm(model)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
         dec = wm.decode(img)
         payload_hex = bits_to_hex(dec.bits)
 

@@ -50,3 +50,37 @@ def test_api_embed_and_verify_roundtrip() -> None:
     assert ver["detected"] is True
     assert ver["payload_hex"] == emb["payload_hex"]
     assert ver["heatmap_png_b64"] is not None
+
+
+def test_api_input_validation_and_axon_auth() -> None:
+    # Corrupt image bytes -> clean 400 Bad Request (never 500)
+    r_bad = client.post(
+        "/api/v1/embed",
+        files={"file": ("not_an_image.txt", b"hello world", "text/plain")},
+        data={"model": "filigree_local"},
+    )
+    assert r_bad.status_code == 400
+
+    # Unknown model -> clean 400 Bad Request
+    img_bytes = (REPO_ROOT / "demo" / "images" / "case1_press_podium.jpg").read_bytes()
+    r_mod = client.post(
+        "/api/v1/embed",
+        files={"file": ("press.jpg", img_bytes, "image/jpeg")},
+        data={"model": "nonexistent_model"},
+    )
+    assert r_mod.status_code == 400
+
+    # Out-of-range uint64 payload hex -> clean 400
+    r_hex = client.get("/api/v1/provenance/0x1FFFFFFFFFFFFFFFF")
+    assert r_hex.status_code == 400
+
+    # Authenticated Blue Axon rejects unsigned requests with 401
+    from filigree.transport import build_blue_miner_app
+    from filigree.watermarkers import DwtDctWatermarker
+
+    auth_client = TestClient(build_blue_miner_app(DwtDctWatermarker(), miner_uid=1, hotkey_ss58="5Test", require_auth=True))
+    r_unauth = auth_client.post(
+        "/v1/blue/embed",
+        json={"epoch": 1, "drand_round": 1, "sample_id": "s1", "payload_hex": "0x0123456789ABCDEF", "image_png_b64": ""},
+    )
+    assert r_unauth.status_code == 401

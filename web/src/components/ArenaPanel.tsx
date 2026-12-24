@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import { Check, Copy, ShieldAlert, Terminal, Trophy, FileCheck2 } from "lucide-react";
 import type { ArenaData, ChainStatus } from "@/lib/types";
+import type { Messages } from "@/lib/i18n";
 
 interface Props {
   arena: ArenaData;
   chain: ChainStatus;
+  t: Messages;
 }
 
 const ANTI_GAMING_PROOFS = [
@@ -24,7 +26,7 @@ const ANTI_GAMING_PROOFS = [
   { id: "T12", name: "Local AI Splice / Replacement Forgery", lock: "Spatially localized pilot correlation heatmap", result: "IoU >= 0.75 & 64/64 ID" },
 ];
 
-export default function ArenaPanel({ arena, chain }: Props) {
+export default function ArenaPanel({ arena, chain, t }: Props) {
   const [tab, setTab] = useState<"arena" | "antigaming" | "receipt">("arena");
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
@@ -35,7 +37,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
     setTimeout(() => setCopiedCmd(null), 1800);
   };
 
-  const verifyCmd = `uv run filigree verify-receipt --receipt receipts/local_epoch_${String(rec.epoch).padStart(3, "0")}.json`;
+  const verifyCmd = `uv run filigree verify-receipt --receipt receipts/local_epoch_${String(rec.epoch).padStart(3, "0")}.json --check-chain`;
   const pytestCmd = `uv run pytest tests/test_anti_gaming.py -v`;
 
   return (
@@ -52,7 +54,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
             }`}
           >
             <Trophy className="h-3.5 w-3.5" />
-            50/50 Arena & Yuma Weights
+            {t.arenaTab}
           </button>
           <button
             type="button"
@@ -64,7 +66,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
             }`}
           >
             <ShieldAlert className="h-3.5 w-3.5" />
-            12/12 Anti-Gaming Proofs
+            {t.antigamingTab}
           </button>
           <button
             type="button"
@@ -76,7 +78,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
             }`}
           >
             <FileCheck2 className="h-3.5 w-3.5" />
-            Receipt & 1-Cmd CLI Verifier
+            {t.receiptTab}
           </button>
         </div>
 
@@ -92,9 +94,9 @@ export default function ArenaPanel({ arena, chain }: Props) {
           <div className="overflow-x-auto rounded-xl border border-[#00E5FF]/20 bg-[#090B10]/70 p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-[#00E5FF]">
-                MECHID 0 · BLUE TEAM (50% EMISSION)
+                {t.blueMechTitle}
               </span>
-              <span className="font-mono text-[10px] text-slate-400">Watermark Makers</span>
+              <span className="font-mono text-[10px] text-slate-400">{t.blueMechSub}</span>
             </div>
             <table className="w-full text-left font-mono text-xs tabular-nums">
               <thead className="border-b border-white/10 text-[10px] uppercase text-slate-400">
@@ -132,9 +134,9 @@ export default function ArenaPanel({ arena, chain }: Props) {
           <div className="overflow-x-auto rounded-xl border border-[#FF3B5C]/20 bg-[#090B10]/70 p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-[#FF3B5C]">
-                MECHID 1 · RED TEAM (50% EMISSION)
+                {t.redMechTitle}
               </span>
-              <span className="font-mono text-[10px] text-slate-400">Adversarial Breakers</span>
+              <span className="font-mono text-[10px] text-slate-400">{t.redMechSub}</span>
             </div>
             <table className="w-full text-left font-mono text-xs tabular-nums">
               <thead className="border-b border-white/10 text-[10px] uppercase text-slate-400">
@@ -194,15 +196,12 @@ export default function ArenaPanel({ arena, chain }: Props) {
           <div className="space-y-3 rounded-xl border border-white/10 bg-[#090B10]/80 p-3.5">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold text-white">
               <Terminal className="h-4 w-4 text-[#00E5FF]" />
-              One-Command Judge Verification CLI
+              {t.cliTitle}
             </div>
-            <p className="text-xs text-slate-400">
-              Deterministically replays Drand Quicknet BLS12-381 signature verification, 64-bit
-              payload derivation, Rust metrics, and 50/50 weight vectors (L1 Diff = 0.000000).
-            </p>
+            <p className="text-xs text-slate-400">{t.cliDesc}</p>
 
             {[
-              { key: "verify", label: "1. Replay Epoch Receipt", cmd: verifyCmd },
+              { key: "verify", label: "1. Replay Epoch Receipt + Live EVM Check", cmd: verifyCmd },
               { key: "pytest", label: "2. Run 12/12 Anti-Gaming Proofs", cmd: pytestCmd },
             ].map((item) => (
               <div key={item.key} className="rounded-lg border border-white/10 bg-[#111520] p-2.5">
@@ -214,7 +213,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
                     className="inline-flex items-center gap-1 text-[#00E5FF] hover:underline"
                   >
                     {copiedCmd === item.key ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    {copiedCmd === item.key ? "Copied" : "Copy"}
+                    {copiedCmd === item.key ? t.copied : t.copy}
                   </button>
                 </div>
                 <code className="block overflow-x-auto font-mono text-[11px] text-emerald-300">
@@ -226,7 +225,7 @@ export default function ArenaPanel({ arena, chain }: Props) {
 
           <div className="rounded-xl border border-white/10 bg-[#090B10]/80 p-3.5 font-mono text-[11px]">
             <div className="mb-2 flex items-center justify-between text-xs font-semibold text-white">
-              <span>Latest Verifiable Epoch Receipt (#{rec.epoch})</span>
+              <span>{t.latestReceipt} (#{rec.epoch})</span>
               <span className="text-[#00E5FF]">Drand #{rec.drand.round}</span>
             </div>
             <div className="space-y-1.5 text-slate-300 tabular-nums">

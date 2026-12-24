@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Upload, Server, ShieldCheck, AlertTriangle, Link2, RefreshCw } from "lucide-react";
+import type { Messages } from "@/lib/i18n";
 
 interface GatewayHealth {
   status: string;
@@ -47,7 +48,7 @@ interface EmbedResponse {
 
 const DEFAULT_API = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
-export default function GatewayConsole() {
+export default function GatewayConsole({ t }: { t: Messages }) {
   const [apiBase, setApiBase] = useState<string>(DEFAULT_API);
   const [health, setHealth] = useState<GatewayHealth | null>(null);
   const [checking, setChecking] = useState<boolean>(false);
@@ -114,14 +115,9 @@ export default function GatewayConsole() {
         <div>
           <div className="flex items-center gap-2">
             <Server className="h-4 w-4 text-[#00E5FF]" />
-            <h2 className="text-sm font-semibold text-white">
-              Live Subnet Gateway Console (Production Backend API)
-            </h2>
+            <h2 className="text-sm font-semibold text-white">{t.gwTitle}</h2>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Zero browser-side mock logic: all watermarking, Rust metrics, tamper heatmaps, and Subtensor EVM
-            provenance lookups execute strictly on a connected Filigree Gateway node.
-          </p>
+          <p className="mt-0.5 text-xs text-slate-400">{t.gwDesc}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -138,7 +134,7 @@ export default function GatewayConsole() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 font-mono text-xs text-slate-200 hover:border-[#00E5FF]/50 hover:text-white"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${checking ? "animate-spin" : ""}`} />
-            Connect
+            {t.gwConnect}
           </button>
           <span
             className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold ${
@@ -147,9 +143,7 @@ export default function GatewayConsole() {
                 : "border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]"
             }`}
           >
-            {health
-              ? `CONNECTED · ${health.metrics_backend.toUpperCase()}`
-              : "READ-ONLY EXPLORER MODE"}
+            {health ? `${t.gwConnected} · ${health.metrics_backend.toUpperCase()}` : t.gwReadOnly}
           </span>
         </div>
       </div>
@@ -194,12 +188,8 @@ export default function GatewayConsole() {
 
       {!health && (
         <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/5 p-3 font-mono text-xs text-amber-200">
-          <p className="font-semibold text-[#F59E0B]">No Live Inference Gateway Attached</p>
-          <p className="mt-1 text-slate-300">
-            This public Vercel deployment operates in <strong>Read-Only Subnet Explorer</strong> mode
-            (inspecting verified Finney Testnet / Subtensor EVM telemetry). To execute live watermarking
-            and verification against your own images, start the backend API locally and click Connect:
-          </p>
+          <p className="font-semibold text-[#F59E0B]">{t.gwNoNodeTitle}</p>
+          <p className="mt-1 text-slate-300">{t.gwNoNodeDesc}</p>
           <code className="mt-2 block rounded bg-[#090B10] px-3 py-2 text-[#00E5FF]">
             $ filigree serve-api --host 127.0.0.1 --port 8000
           </code>
@@ -223,11 +213,7 @@ export default function GatewayConsole() {
       >
         <Upload className="mb-2 h-7 w-7 text-[#00E5FF]" />
         <p className="text-sm font-medium text-white">
-          {busy
-            ? "Executing on Filigree Rust + ML Gateway..."
-            : mode === "verify"
-              ? "Upload an image to verify 64-bit C2PA payload & Subtensor EVM provenance"
-              : "Upload an image to embed a Drand-derived 64-bit invisible watermark"}
+          {busy ? t.gwRunning : mode === "verify" ? t.gwDropVerify : t.gwDropEmbed}
         </p>
         <p className="mt-1 font-mono text-[11px] text-slate-400">
           Routes directly to {apiBase.replace(/\/$/, "")}/api/v1/{mode}
@@ -261,7 +247,7 @@ export default function GatewayConsole() {
                 <AlertTriangle className="h-4 w-4 text-[#FF3B5C]" />
               )}
               <span className="font-bold text-white">
-                {verifyRes.detected ? "WATERMARK DETECTED" : "NO WATERMARK DETECTED"}
+                {verifyRes.detected ? t.gwDetected : t.gwNotDetected}
               </span>
             </div>
             <p className="text-slate-300">Model: {verifyRes.model} · Decode: {verifyRes.decode_ms} ms</p>
@@ -311,7 +297,7 @@ export default function GatewayConsole() {
               href={`data:image/png;base64,${embedRes.watermarked_png_b64}`}
               className="inline-block rounded-lg border border-[#00E5FF]/50 bg-[#00E5FF]/15 px-3 py-1.5 text-[#00E5FF] hover:bg-[#00E5FF]/25"
             >
-              Download Watermarked PNG
+              {t.gwDownloadPng}
             </a>
           </div>
           <img

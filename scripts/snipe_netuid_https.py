@@ -104,11 +104,16 @@ def main() -> None:
             pre_ext = si.create_signed_extrinsic(call=call, keypair=cold_kp, tip=10_000_000)
             print(f"  -> Pre-signed register_network (tip=0.01 tTAO); waiting tightly for block #{unlock_blk}...", flush=True)
 
-            # Wait tightly until blk >= unlock_blk (block header poll every 0.8s)
+            # Wait tightly until blk >= unlock_blk (block header poll every 0.8s; resilient to transient 502!)
             while True:
-                blk = int(si.get_block_header()["header"]["number"])
-                if blk >= unlock_blk:
-                    break
+                try:
+                    blk = int(si.get_block_header()["header"]["number"])
+                    if blk >= unlock_blk:
+                        break
+                except Exception as poll_exc:
+                    print(f"  -> Tight-poll transient error ({poll_exc}); retrying in 0.5s...", flush=True)
+                    time.sleep(0.5)
+                    continue
                 time.sleep(0.8)
 
             # Fire immediately on the exact unlock block!

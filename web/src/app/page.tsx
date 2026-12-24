@@ -1,26 +1,43 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Shield, Flame, Swords, FlaskConical, Radio, Lock } from "lucide-react";
+import { Shield, Flame, Swords, FlaskConical, Radio, Lock, Globe } from "lucide-react";
 import ForensicSplitView from "@/components/ForensicSplitView";
 import TelemetryStrip from "@/components/TelemetryStrip";
 import ArenaPanel from "@/components/ArenaPanel";
 import GatewayConsole from "@/components/GatewayConsole";
+import { DICT, LOCALES, getLocaleMeta, type Locale } from "@/lib/i18n";
 import type { ArenaData, ChainStatus, ForensicCase } from "@/lib/types";
 
-const CASE_TABS = [
-  { id: "local-tamper", label: "Benchmark · Local AI Splice Heatmap", icon: Flame },
-  { id: "social-wash", label: "Benchmark · Social Wash 64/64", icon: Shield },
-  { id: "red-blue-duel", label: "Benchmark · Red vs Blue Duel", icon: Swords },
-  { id: "gateway", label: "Live Gateway API Console", icon: FlaskConical },
-] as const;
-
 export default function HomePage() {
+  const [locale, setLocale] = useState<Locale>("en");
   const [selectedTab, setSelectedTab] = useState<string>("local-tamper");
   const [cases, setCases] = useState<Record<string, ForensicCase>>({});
   const [arena, setArena] = useState<ArenaData | null>(null);
   const [chain, setChain] = useState<ChainStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("filigree_locale") as Locale | null;
+      if (saved && saved in DICT) {
+        setLocale(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    const meta = getLocaleMeta(locale);
+    document.documentElement.lang = meta.code;
+    document.documentElement.dir = meta.dir;
+    try {
+      window.localStorage.setItem("filigree_locale", locale);
+    } catch {
+      // ignore storage errors
+    }
+  }, [locale]);
 
   useEffect(() => {
     let alive = true;
@@ -51,7 +68,15 @@ export default function HomePage() {
     };
   }, []);
 
+  const t = DICT[locale];
   const activeCase = cases[selectedTab] ?? cases["local-tamper"];
+
+  const CASE_TABS = [
+    { id: "local-tamper", label: t.tabLocalTamper, icon: Flame },
+    { id: "social-wash", label: t.tabSocialWash, icon: Shield },
+    { id: "red-blue-duel", label: t.tabDuel, icon: Swords },
+    { id: "gateway", label: t.tabGateway, icon: FlaskConical },
+  ] as const;
 
   return (
     <div className="min-h-screen bg-[#090B10] pb-10">
@@ -72,17 +97,15 @@ export default function HomePage() {
                   SUBNET
                 </span>
               </div>
-              <p className="hidden font-mono text-[10px] text-slate-400 sm:block">
-                Anti-AI Forgery &amp; C2PA Soft-Binding Forensics
-              </p>
+              <p className="hidden font-mono text-[10px] text-slate-400 sm:block">{t.subtitle}</p>
             </div>
           </div>
 
           {/* Center: Dynamic 50% Blue vs 50% Red Emission Split Bar */}
-          <div className="hidden flex-1 max-w-md flex-col gap-1 md:flex">
+          <div className="hidden flex-1 max-w-md flex-col gap-1 lg:flex">
             <div className="flex items-center justify-between font-mono text-[10px] tabular-nums">
-              <span className="font-semibold text-[#00E5FF]">50% BLUE · WATERMARK MAKERS</span>
-              <span className="font-semibold text-[#FF3B5C]">50% RED · ADVERSARIAL BREAKERS</span>
+              <span className="font-semibold text-[#00E5FF]">{t.blueSplit}</span>
+              <span className="font-semibold text-[#FF3B5C]">{t.redSplit}</span>
             </div>
             <div className="relative flex h-2 w-full overflow-hidden rounded-full bg-white/10">
               <div className="h-full w-1/2 bg-gradient-to-r from-[#00E5FF]/70 to-[#00E5FF] shadow-[0_0_12px_#00E5FF]" />
@@ -91,24 +114,41 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right: Live Network & Drand Telemetry Pills */}
+          {/* Right: Live Network Pills + 12-Language Selector */}
           <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
             <div className="flex items-center gap-1.5 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-1 text-[#10B981]">
               <span className="h-2 w-2 rounded-full bg-[#10B981] animate-live-dot" />
               <span>
                 {chain?.netuid !== null && chain?.netuid !== undefined
                   ? `FINNEY SN${chain.netuid}`
-                  : "FINNEY READY"}
+                  : t.finneyReady}
               </span>
             </div>
             <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300 sm:flex">
               <Lock className="h-3 w-3 text-[#00E5FF]" />
               <span>CRv4</span>
             </div>
-            <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300 lg:flex">
+            <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-slate-300 xl:flex">
               <Radio className="h-3 w-3 text-[#F59E0B]" />
               <span>DRAND #{arena?.drand_latest_round ?? "—"}</span>
             </div>
+
+            {/* 12-Language Switcher */}
+            <label className="relative inline-flex items-center rounded-full border border-white/15 bg-[#111520] px-2 py-1 text-slate-200 transition hover:border-[#00E5FF]/50">
+              <Globe className="mr-1.5 h-3.5 w-3.5 text-[#00E5FF]" />
+              <select
+                aria-label="Language"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="cursor-pointer bg-transparent pr-1 font-sans text-xs font-medium text-white focus:outline-none"
+              >
+                {LOCALES.map((l) => (
+                  <option key={l.code} value={l.code} className="bg-[#0D1018] text-white">
+                    {l.native}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
       </header>
@@ -118,14 +158,14 @@ export default function HomePage() {
         {/* Case Switcher Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            {CASE_TABS.map((t) => {
-              const Icon = t.icon;
-              const active = selectedTab === t.id;
+            {CASE_TABS.map((item) => {
+              const Icon = item.icon;
+              const active = selectedTab === item.id;
               return (
                 <button
-                  key={t.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => setSelectedTab(t.id)}
+                  onClick={() => setSelectedTab(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs font-medium transition ${
                     active
                       ? "border-[#00E5FF]/50 bg-[#00E5FF]/15 text-white shadow-[0_0_16px_rgba(0,229,255,0.18)]"
@@ -133,40 +173,37 @@ export default function HomePage() {
                   }`}
                 >
                   <Icon className={`h-3.5 w-3.5 ${active ? "text-[#00E5FF]" : "text-slate-400"}`} />
-                  {t.label}
+                  {item.label}
                 </button>
               );
             })}
           </div>
 
-          <div className="font-mono text-[11px] text-slate-400">
-            EU AI Act Art. 50 · Bittensor v11 Dual-Mech · Rust{" "}
-            <span className="text-[#00E5FF]">0.91 ms</span> Core
-          </div>
+          <div className="font-mono text-[11px] text-slate-400">{t.complianceTag}</div>
         </div>
 
         {error && (
           <div className="rounded-xl border border-[#FF3B5C]/40 bg-[#FF3B5C]/10 p-4 font-mono text-xs text-[#FF3B5C]">
-            Failed to load forensic demo artifacts: {error}
+            Failed to load forensic telemetry: {error}
           </div>
         )}
 
         {/* ZONE 2: Forensic Split-View Inspector or Live Production Gateway Console */}
         {selectedTab === "gateway" ? (
-          <GatewayConsole />
+          <GatewayConsole t={t} />
         ) : activeCase ? (
-          <ForensicSplitView activeCase={activeCase} />
+          <ForensicSplitView activeCase={activeCase} t={t} />
         ) : (
           <div className="obsidian-card flex h-96 items-center justify-center rounded-2xl font-mono text-xs text-slate-400">
-            Loading verified CC0 forensic telemetry...
+            {t.loadingTelemetry}
           </div>
         )}
 
         {/* ZONE 3: 4-Card Live Mathematical Telemetry Strip */}
-        {activeCase && arena && <TelemetryStrip activeCase={activeCase} arena={arena} />}
+        {activeCase && arena && <TelemetryStrip activeCase={activeCase} arena={arena} t={t} />}
 
         {/* ZONE 4: Arena Leaderboard, 12/12 Anti-Gaming Proofs & Receipt Verifier */}
-        {arena && chain && <ArenaPanel arena={arena} chain={chain} />}
+        {arena && chain && <ArenaPanel arena={arena} chain={chain} t={t} />}
       </main>
     </div>
   );

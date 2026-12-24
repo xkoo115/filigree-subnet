@@ -15,13 +15,15 @@ import {
   Cell,
 } from "recharts";
 import type { ArenaData, ForensicCase } from "@/lib/types";
+import type { Messages } from "@/lib/i18n";
 
 interface Props {
   activeCase: ForensicCase;
   arena: ArenaData;
+  t: Messages;
 }
 
-export default function TelemetryStrip({ activeCase, arena }: Props) {
+export default function TelemetryStrip({ activeCase, arena, t }: Props) {
   const trueBits = activeCase.bits_true.split("");
   const decBits = activeCase.bits_decoded.split("");
   const matchedCount = trueBits.filter((b, i) => b === decBits[i]).length;
@@ -33,9 +35,9 @@ export default function TelemetryStrip({ activeCase, arena }: Props) {
         <div className="mb-2 flex items-center justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              01 · Frequency Residual Spectrum
+              {t.card1Tag}
             </p>
-            <h3 className="text-xs font-semibold text-white">Radial FFT Energy (Blue vs Red)</h3>
+            <h3 className="text-xs font-semibold text-white">{t.card1Title}</h3>
           </div>
           <span className="rounded border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00E5FF] tabular-nums">
             {activeCase.metrics.psnr.toFixed(1)} dB
@@ -83,9 +85,9 @@ export default function TelemetryStrip({ activeCase, arena }: Props) {
         <div className="mb-2 flex items-center justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              02 · 50/50 Adversarial Dynamics
+              {t.card2Tag}
             </p>
-            <h3 className="text-xs font-semibold text-white">Cross-Epoch Blue vs Red Score</h3>
+            <h3 className="text-xs font-semibold text-white">{t.card2Title}</h3>
           </div>
           <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-300 tabular-nums">
             {arena.epochs.length} EPOCHS
@@ -132,9 +134,9 @@ export default function TelemetryStrip({ activeCase, arena }: Props) {
         <div className="mb-2 flex items-center justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              03 · Quality–Robustness Pareto
+              {t.card3Tag}
             </p>
-            <h3 className="text-xs font-semibold text-white">PSNR Gate (38 dB) vs Survival</h3>
+            <h3 className="text-xs font-semibold text-white">{t.card3Title}</h3>
           </div>
           <span className="rounded border border-[#FF3B5C]/30 bg-[#FF3B5C]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#FF3B5C]">
             GATE ≥ 38 dB
@@ -192,9 +194,9 @@ export default function TelemetryStrip({ activeCase, arena }: Props) {
         <div className="mb-2 flex items-center justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-              04 · 64-Bit C2PA Soft-Binding Matrix
+              {t.card4Tag}
             </p>
-            <h3 className="text-xs font-semibold text-white">Bit-by-Bit Recovery Telemetry</h3>
+            <h3 className="text-xs font-semibold text-white">{t.card4Title}</h3>
           </div>
           <span
             className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${

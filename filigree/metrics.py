@@ -211,7 +211,7 @@ def lpips(a: np.ndarray, b: np.ndarray) -> Optional[float]:
     model, torch = loaded
     a_u8, b_u8 = _as_rgb_u8(a), _as_rgb_u8(b)
     with torch.no_grad():
-        ta = torch.from_numpy(a_u8).permute(2, 0, 1).unsqueeze(0).float() / 127.5 - 1.0
-        tb = torch.from_numpy(b_u8).permute(2, 0, 1).unsqueeze(0).float() / 127.5 - 1.0
+        ta = torch.from_numpy(a_u8.copy()).permute(2, 0, 1).unsqueeze(0).float() / 127.5 - 1.0
+        tb = torch.from_numpy(b_u8.copy()).permute(2, 0, 1).unsqueeze(0).float() / 127.5 - 1.0
         val = model(ta, tb)
     return float(val.item())
