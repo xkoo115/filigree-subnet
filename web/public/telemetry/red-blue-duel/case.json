@@ -8,10 +8,10 @@
   "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
   "drand_round": 35100496,
   "images": {
-    "original": "/demo/red-blue-duel/original.jpg",
-    "watermarked": "/demo/red-blue-duel/watermarked.png",
-    "attacked": "/demo/red-blue-duel/attacked.jpg",
-    "residual": "/demo/red-blue-duel/residual.png",
+    "original": "/telemetry/red-blue-duel/original.jpg",
+    "watermarked": "/telemetry/red-blue-duel/watermarked.png",
+    "attacked": "/telemetry/red-blue-duel/attacked.jpg",
+    "residual": "/telemetry/red-blue-duel/residual.png",
     "tamper_heatmap": null
   },
   "payload_hex": "0x362F17895F4B856D",

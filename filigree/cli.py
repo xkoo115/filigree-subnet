@@ -154,6 +154,18 @@ def embed_verify_cmd(
     )
 
 
+@app.command("serve-api")
+def serve_api_cmd(
+    host: str = typer.Option("0.0.0.0", "--host"),
+    port: int = typer.Option(8000, "--port", "-p"),
+) -> None:
+    """Start the production Filigree Subnet Gateway API (FastAPI)."""
+    import uvicorn
+
+    console.print(f"[bold cyan]Starting Filigree Gateway API on http://{host}:{port}[/bold cyan]")
+    uvicorn.run("filigree.api:app", host=host, port=port, reload=False)
+
+
 def main() -> None:
     app()
 

@@ -5,14 +5,14 @@ import { Shield, Flame, Swords, FlaskConical, Radio, Lock } from "lucide-react";
 import ForensicSplitView from "@/components/ForensicSplitView";
 import TelemetryStrip from "@/components/TelemetryStrip";
 import ArenaPanel from "@/components/ArenaPanel";
-import LiveBrowserLab from "@/components/LiveBrowserLab";
+import GatewayConsole from "@/components/GatewayConsole";
 import type { ArenaData, ChainStatus, ForensicCase } from "@/lib/types";
 
 const CASE_TABS = [
-  { id: "local-tamper", label: "Case 2 · AI Local Splice Heatmap", icon: Flame },
-  { id: "social-wash", label: "Case 1 · Social Wash 64/64", icon: Shield },
-  { id: "red-blue-duel", label: "Case 3 · Red vs Blue Duel", icon: Swords },
-  { id: "live-lab", label: "Drop Your Photo Lab", icon: FlaskConical },
+  { id: "local-tamper", label: "Benchmark · Local AI Splice Heatmap", icon: Flame },
+  { id: "social-wash", label: "Benchmark · Social Wash 64/64", icon: Shield },
+  { id: "red-blue-duel", label: "Benchmark · Red vs Blue Duel", icon: Swords },
+  { id: "gateway", label: "Live Gateway API Console", icon: FlaskConical },
 ] as const;
 
 export default function HomePage() {
@@ -27,11 +27,11 @@ export default function HomePage() {
     async function loadAll() {
       try {
         const [c1, c2, c3, ar, ch] = await Promise.all([
-          fetch("/demo/social-wash/case.json").then((r) => r.json()),
-          fetch("/demo/local-tamper/case.json").then((r) => r.json()),
-          fetch("/demo/red-blue-duel/case.json").then((r) => r.json()),
-          fetch("/demo/arena.json").then((r) => r.json()),
-          fetch("/demo/chain.json").then((r) => r.json()),
+          fetch("/telemetry/social-wash/case.json").then((r) => r.json()),
+          fetch("/telemetry/local-tamper/case.json").then((r) => r.json()),
+          fetch("/telemetry/red-blue-duel/case.json").then((r) => r.json()),
+          fetch("/telemetry/arena.json").then((r) => r.json()),
+          fetch("/telemetry/chain.json").then((r) => r.json()),
         ]);
         if (!alive) return;
         setCases({
@@ -151,9 +151,9 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* ZONE 2: Forensic Split-View Inspector or Live Browser Lab */}
-        {selectedTab === "live-lab" ? (
-          <LiveBrowserLab />
+        {/* ZONE 2: Forensic Split-View Inspector or Live Production Gateway Console */}
+        {selectedTab === "gateway" ? (
+          <GatewayConsole />
         ) : activeCase ? (
           <ForensicSplitView activeCase={activeCase} />
         ) : (

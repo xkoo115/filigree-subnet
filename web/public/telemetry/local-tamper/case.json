@@ -8,11 +8,11 @@
   "decoder_bundle_hash": "da8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
   "drand_round": 35100496,
   "images": {
-    "original": "/demo/local-tamper/original.jpg",
-    "watermarked": "/demo/local-tamper/watermarked.png",
-    "attacked": "/demo/local-tamper/attacked.jpg",
-    "residual": "/demo/local-tamper/residual.png",
-    "tamper_heatmap": "/demo/local-tamper/heatmap.png"
+    "original": "/telemetry/local-tamper/original.jpg",
+    "watermarked": "/telemetry/local-tamper/watermarked.png",
+    "attacked": "/telemetry/local-tamper/attacked.jpg",
+    "residual": "/telemetry/local-tamper/residual.png",
+    "tamper_heatmap": "/telemetry/local-tamper/heatmap.png"
   },
   "payload_hex": "0xD65F51EEFFB39328",
   "decoded_hex": "0xD65F51EEFFB39328",

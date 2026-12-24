@@ -8,10 +8,10 @@
   "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
   "drand_round": 35100496,
   "images": {
-    "original": "/demo/social-wash/original.jpg",
-    "watermarked": "/demo/social-wash/watermarked.png",
-    "attacked": "/demo/social-wash/attacked.jpg",
-    "residual": "/demo/social-wash/residual.png",
+    "original": "/telemetry/social-wash/original.jpg",
+    "watermarked": "/telemetry/social-wash/watermarked.png",
+    "attacked": "/telemetry/social-wash/attacked.jpg",
+    "residual": "/telemetry/social-wash/residual.png",
     "tamper_heatmap": null
   },
   "payload_hex": "0x1D59A3935546A162",
