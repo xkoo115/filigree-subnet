@@ -54,8 +54,9 @@ PY
     for hk in validator_hk blue_weak_hk blue_local_hk blue_sota_hk red_adv_hk; do
       btcli subnets register --netuid "$NETUID" --wallet "$WALLET_NAME" --wallet-hotkey "$hk" --network "$NETWORK"
     done
-    echo "==> Staking 50 tTAO to validator_hk for weight-setting permit..."
-    btcli stake add --netuid "$NETUID" --wallet "$WALLET_NAME" --wallet-hotkey validator_hk --amount 50 --network "$NETWORK"
+    STAKE_AMOUNT="${STAKE_AMOUNT:-0.25}"
+    echo "==> Staking ${STAKE_AMOUNT} tTAO to validator_hk for weight-setting permit..."
+    btcli stake add --netuid "$NETUID" --wallet "$WALLET_NAME" --wallet-hotkey validator_hk --amount "$STAKE_AMOUNT" --network "$NETWORK"
     echo "==> Done! Verify hyperparameters:"
     btcli sudo get --netuid "$NETUID" --network "$NETWORK"
     ;;

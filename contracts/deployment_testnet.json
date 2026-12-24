@@ -1,0 +1,43 @@
+{
+  "network": "subtensor-evm-testnet",
+  "rpc": "https://test.chain.opentensor.ai",
+  "chain_id": 945,
+  "deployer": "0x38f96C22e94d235585c0E40116C6E569b44D8579",
+  "contract_address": "0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6",
+  "deploy_tx_hash": "0x63c84fe01f417b9f7f54300c3f14fb3b07496e486fae98c0a9c97273daebb02b",
+  "anchors": [
+    {
+      "case_id": "social-wash",
+      "payload_hex": "0x1D59A3935546A162",
+      "payload_id": 2114901353213370722,
+      "content_hash": "0xc9b0bbc65d76b3637d1944e909372a5321e1f44247b3edac76725c6c5beaaa85",
+      "decoder_hash": "0xd2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+      "c2pa_manifest_uri": "https://github.com/xkoo115/filigree-subnet/blob/main/web/public/demo/social-wash/case.json",
+      "anchor_tx_hash": "0x737f05c3385e5dc8527c08c869dd316bbf207b5a53cc7a6b3f1215e8dd8c61f6",
+      "issuer": "0x38f96C22e94d235585c0E40116C6E569b44D8579",
+      "anchored_at": 1798113900
+    },
+    {
+      "case_id": "local-tamper",
+      "payload_hex": "0xD65F51EEFFB39328",
+      "payload_id": 15447155333838115624,
+      "content_hash": "0xc9b0bbc65d76b3637d1944e909372a5321e1f44247b3edac76725c6c5beaaa85",
+      "decoder_hash": "0xda8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
+      "c2pa_manifest_uri": "https://github.com/xkoo115/filigree-subnet/blob/main/web/public/demo/local-tamper/case.json",
+      "anchor_tx_hash": "0xeed8f2360a83f542ac48a2e9d8e4170ebed8d7abc4e691dcaa57644776a138a8",
+      "issuer": "0x38f96C22e94d235585c0E40116C6E569b44D8579",
+      "anchored_at": 1798113912
+    },
+    {
+      "case_id": "red-blue-duel",
+      "payload_hex": "0x362F17895F4B856D",
+      "payload_id": 3904365280730252653,
+      "content_hash": "0x813fb017ef64349c50f08c96527eef4f6d26ba3ed52e3ffbe1a5323975c175cb",
+      "decoder_hash": "0xd2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+      "c2pa_manifest_uri": "https://github.com/xkoo115/filigree-subnet/blob/main/web/public/demo/red-blue-duel/case.json",
+      "anchor_tx_hash": "0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a",
+      "issuer": "0x38f96C22e94d235585c0E40116C6E569b44D8579",
+      "anchored_at": 1798113924
+    }
+  ]
+}

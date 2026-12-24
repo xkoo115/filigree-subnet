@@ -1,16 +1,20 @@
 {
   "network": "finney-testnet",
-  "status": "ready-for-registration",
+  "status": "evm-live-subnet-queued",
   "netuid": null,
+  "target_unlock_block": 8731319,
   "crv4_enabled": true,
   "mechanism_count": 2,
-  "mechanism_split": [
-    50,
-    50
-  ],
-  "evm_registry_contract": null,
+  "mechanism_split": [50, 50],
+  "evm_registry_contract": "0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6",
+  "evm_deploy_tx": "0x63c84fe01f417b9f7f54300c3f14fb3b07496e486fae98c0a9c97273daebb02b",
   "evm_chain_id": 945,
+  "evm_anchors": {
+    "social-wash": "0x737f05c3385e5dc8527c08c869dd316bbf207b5a53cc7a6b3f1215e8dd8c61f6",
+    "local-tamper": "0xeed8f2360a83f542ac48a2e9d8e4170ebed8d7abc4e691dcaa57644776a138a8",
+    "red-blue-duel": "0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a"
+  },
   "drand_chain": "quicknet",
   "drand_latest_round": 35100496,
-  "note": "Run scripts/bootstrap_testnet.sh after funding tTAO from Bittensor Discord faucet to populate live NetUID & tx hashes."
+  "note": "FiligreeRegistry.sol is live on Subtensor EVM Testnet (Chain 945) with all 3 CC0 case payloads anchored on-chain. Finney Testnet NetUID auto-registers at global NetworkRateLimit unlock block #8731319."
 }

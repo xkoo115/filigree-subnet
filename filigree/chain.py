@@ -46,21 +46,20 @@ class FiligreeChainClient:
 
     def subnet_status(self) -> dict:
         """Query live block, neuron count, and basic subnet metadata from Subtensor."""
-        block = self.subtensor.block()
-        metagraph = self.subtensor.metagraph(self.netuid)
-        neurons = getattr(metagraph, "neurons", [])
+        block = int(self.subtensor.block)
+        neurons = self.subtensor.read("neurons", netuid=self.netuid)
         return {
             "network": self.network,
             "netuid": self.netuid,
-            "block": int(block),
+            "block": block,
             "n_neurons": len(neurons),
         }
 
     def list_miner_endpoints(self) -> List[dict]:
         """Return registered neurons with their UID, hotkey, and served axon IP:port."""
-        mg = self.subtensor.metagraph(self.netuid)
+        neurons = self.subtensor.read("neurons", netuid=self.netuid)
         out = []
-        for n in getattr(mg, "neurons", []):
+        for n in neurons:
             axon = getattr(n, "axon_info", None)
             ip = getattr(axon, "ip", "0.0.0.0") if axon else "0.0.0.0"
             port = int(getattr(axon, "port", 0)) if axon else 0
@@ -88,9 +87,9 @@ class FiligreeChainClient:
         )
         res = self.subtensor.execute(intent, wallet=self.wallet)
         return {
-            "success": bool(getattr(res, "success", True)),
-            "extrinsic_hash": getattr(res, "extrinsic_hash", None),
-            "block_hash": getattr(res, "block_hash", None),
+            "success": bool(res.success),
+            "extrinsic_hash": res.extrinsic_id,
+            "block_hash": res.block_hash,
         }
 
     def serve_axon(self, ip: str, port: int) -> dict:
@@ -100,8 +99,8 @@ class FiligreeChainClient:
         intent = bt.ServeAxon(netuid=self.netuid, ip=ip, port=int(port), protocol=4, version=1)
         res = self.subtensor.execute(intent, wallet=self.wallet)
         return {
-            "success": bool(getattr(res, "success", True)),
-            "extrinsic_hash": getattr(res, "extrinsic_hash", None),
+            "success": bool(res.success),
+            "extrinsic_hash": res.extrinsic_id,
         }
 
     def submit_mechanism_weights(
@@ -133,8 +132,8 @@ class FiligreeChainClient:
         res = self.subtensor.execute(intent, wallet=self.wallet)
         return ChainWeightResult(
             mechid=int(mechid),
-            success=bool(getattr(res, "success", True)),
-            extrinsic_hash=getattr(res, "extrinsic_hash", None),
-            block_hash=getattr(res, "block_hash", None),
-            message=str(getattr(res, "message", "OK")),
+            success=bool(res.success),
+            extrinsic_hash=res.extrinsic_id,
+            block_hash=res.block_hash,
+            message=str(res.message or "OK"),
         )

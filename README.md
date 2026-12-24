@@ -225,11 +225,15 @@ python neurons/validator.py --netuid <NETUID> --network test \
   --wallet.name filigree_owner --wallet.hotkey validator_hk --submit-weights --epochs 20
 ```
 
-| On-Chain Evidence Artifact | Status / Value |
+| On-Chain Evidence Artifact | Status / Verified Value |
 |---|---|
+| **Live Forensic Dashboard** | https://filigree-subnet.vercel.app/ |
 | **Bittensor SDK Target** | `bittensor v11.3.17` (`SetMechanismCount(2)`, `CommitWeights` CRv4, `SetChannelCommitment`) |
-| **Finney Testnet NetUID** | `<PENDING_FAUCET_FUNDING>` — run `scripts/bootstrap_testnet.sh create-subnet` |
-| **Subtensor EVM Contract (`FiligreeRegistry.sol`)** | Compiled (`solc 0.8.24`, 2,242 bytes in `contracts/FiligreeRegistry.json`) — run `contracts/deploy.py` |
+| **Subtensor EVM Contract (`FiligreeRegistry.sol`, Chain 945)** | **`0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6`** (Deploy Tx: `0x63c84fe01f417b9f7f54300c3f14fb3b07496e486fae98c0a9c97273daebb02b`) |
+| **Live C2PA Soft-Binding Anchor — Case 1 (`0x1D59A3935546A162`)** | `0x737f05c3385e5dc8527c08c869dd316bbf207b5a53cc7a6b3f1215e8dd8c61f6` |
+| **Live C2PA Soft-Binding Anchor — Case 2 (`0xD65F51EEFFB39328`)** | `0xeed8f2360a83f542ac48a2e9d8e4170ebed8d7abc4e691dcaa57644776a138a8` |
+| **Live C2PA Soft-Binding Anchor — Case 3 (`0x362F17895F4B856D`)** | `0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a` |
+| **Finney Testnet Owner Coldkey** | `5DyyTMCTFscPWANRdqX555HzJnYiwTB4cWx2yqdWjEDZ3543` (funded; awaiting global 720-block `NetworkRateLimit` unlock at block `#8731319`) |
 | **Live Drand Quicknet Beacon Verified** | Round `#35100496` (BLS12-381 pairing verified in `receipts/local_epoch_010.json`) |
 
 ---
