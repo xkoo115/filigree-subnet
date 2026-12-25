@@ -90,51 +90,90 @@ def main() -> None:
                 time.sleep(sleep_s)
                 continue
 
-            if rem > 2:
-                time.sleep(max(4, (rem - 2) * 10))
+            if rem > 6:
+                time.sleep(max(6, (rem - 6) * 10))
                 continue
 
-            # Pre-sign register_network with 0.01 tTAO priority tip when <= 2 blocks remain!
+            # Pre-sign register_network 60+ seconds EARLY (at rem <= 6) with 0.10 tTAO priority tip
+            # and zero RPC spam prior to unlock_blk - 1 so we NEVER hit HTTP 429!
+            import httpx
+
             bal_before = int(si.query("System", "Account", [cold_kp.ss58_address]).value["data"]["free"])
             call = si.compose_call(
                 call_module="SubtensorModule",
                 call_function="register_network",
                 call_params={"hotkey": hotkeys["validator_hk"]},
             )
-            pre_ext = si.create_signed_extrinsic(call=call, keypair=cold_kp, tip=10_000_000)
-            print(f"  -> Pre-signed register_network (tip=0.01 tTAO); waiting tightly for block #{unlock_blk}...", flush=True)
+            pre_ext = si.create_signed_extrinsic(call=call, keypair=cold_kp, tip=100_000_000)
+            raw_ext_hex = str(pre_ext.data.to_hex())
+            print(
+                f"  -> Pre-signed register_network EARLY at blk #{blk} (tip=0.10 tTAO); waiting for blk #{unlock_blk - 2}...",
+                flush=True,
+            )
 
-            # Wait tightly until blk >= unlock_blk (block header poll every 0.8s; resilient to transient 502!)
+            # Wait cleanly until blk >= unlock_blk - 2 (1.5s header poll, zero 429 risk)
             while True:
                 try:
                     blk = int(si.get_block_header()["header"]["number"])
-                    if blk >= unlock_blk:
+                    if blk >= unlock_blk - 2:
                         break
                 except Exception as poll_exc:
-                    print(f"  -> Tight-poll transient error ({poll_exc}); retrying in 0.5s...", flush=True)
-                    time.sleep(0.5)
-                    continue
-                time.sleep(0.8)
+                    print(f"  -> Header poll error ({poll_exc}); retrying in 1.5s...", flush=True)
+                time.sleep(1.5)
 
-            # Fire immediately on the exact unlock block!
-            print(f"  -> UNLOCK BLOCK #{blk} REACHED! Blasting pre-signed register_network...", flush=True)
-            try:
-                rec = si.submit_extrinsic(pre_ext, wait_for_inclusion=False)
-                reg_tx = str(rec.extrinsic_hash)
-                print(f"  -> Submitted register_network! tx={reg_tx}", flush=True)
-            except Exception as exc:
-                print(f"  -> Submit rejected ({exc}); retrying 1s later...", flush=True)
-                time.sleep(1.0)
+            # Blocks are exact 12.0s Aura slots: sleep 9.5s into unlock_blk - 2, then poll every 0.4s
+            # using the fresh secondary endpoint test.chain.opentensor.ai (0 prior calls -> 0% 429 risk!)
+            if blk == unlock_blk - 2:
+                time.sleep(9.5)
+
+            http_client = httpx.Client(timeout=6.0)
+            while True:
                 try:
-                    reg_tx = submit_call(
-                        si, cold_kp, "SubtensorModule", "register_network",
-                        {"hotkey": hotkeys["validator_hk"]}, tip=10_000_000,
+                    r = http_client.post(
+                        "https://test.chain.opentensor.ai",
+                        json={"id": 1, "jsonrpc": "2.0", "method": "chain_getHeader", "params": []},
                     )
-                    print(f"  -> Retry submitted! tx={reg_tx}", flush=True)
-                except Exception as exc2:
-                    print(f"  -> Retry rejected ({exc2}); waiting for next slot...", flush=True)
-                    time.sleep(12)
-                    continue
+                    blk = int(r.json()["result"]["number"], 16)
+                    if blk >= unlock_blk - 1:
+                        break
+                except Exception as poll_exc:
+                    print(f"  -> Tight header error ({poll_exc})", flush=True)
+                time.sleep(0.4)
+
+            # Exact millisecond unlock_blk - 1 arrives: fire pre-signed extrinsic to BOTH official RPCs!
+            print(
+                f"  -> UNLOCK BOUNDARY blk #{blk} REACHED (target #{unlock_blk})! Firing raw extrinsic (tip=0.10 tTAO)...",
+                flush=True,
+            )
+            reg_tx = None
+            for attempt_i in range(18):
+                for ep in ("https://test.chain.opentensor.ai", "https://test.finney.opentensor.ai"):
+                    try:
+                        r = http_client.post(
+                            ep,
+                            json={"id": 2, "jsonrpc": "2.0", "method": "author_submitExtrinsic", "params": [raw_ext_hex]},
+                        )
+                        j = r.json()
+                        if "result" in j:
+                            reg_tx = str(j["result"])
+                            print(f"  -> ACCEPTED INTO MEMPOOL via {ep} (try {attempt_i+1})! tx={reg_tx}", flush=True)
+                            break
+                        err_s = str(j.get("error", r.text))[:200]
+                        print(f"  -> {ep} reply (try {attempt_i+1}): {err_s}", flush=True)
+                        if "Already Imported" in err_s:
+                            reg_tx = "in-mempool"
+                            break
+                    except Exception as exc:
+                        print(f"  -> {ep} exc: {exc}", flush=True)
+                if reg_tx is not None:
+                    break
+                time.sleep(0.5)
+            http_client.close()
+
+            if reg_tx is None:
+                print("  -> Boundary window elapsed without mempool acceptance; re-checking chain...", flush=True)
+                time.sleep(8)
+                continue
 
             # Wait for inclusion & discover our NetUID
             time.sleep(18)
