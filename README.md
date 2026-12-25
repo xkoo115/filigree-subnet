@@ -13,16 +13,18 @@
 
 <p align="center">
   <a href="https://filigree-subnet.vercel.app/"><img src="https://img.shields.io/badge/Live_Explorer-filigree--subnet.vercel.app-00E5FF?style=flat-square&logo=vercel" alt="Live Forensics Dashboard" /></a>
+  <a href="#9-finney-testnet--subtensor-evm-deployment"><img src="https://img.shields.io/badge/Finney_Testnet-NetUID_779_LIVE-10B981?style=flat-square" alt="Finney Testnet NetUID 779 Live" /></a>
   <a href="https://youtu.be/5Yy-TyuHIQM"><img src="https://img.shields.io/badge/Demo_Video-YouTube_2m50s-FF3B5C?style=flat-square&logo=youtube" alt="Demo Video" /></a>
   <a href="#7-one-command-judge-verification"><img src="https://img.shields.io/badge/Verifier_Core-Rust_0.91ms-00E5FF?style=flat-square&logo=rust" alt="Rust Verifier Core" /></a>
-  <a href="#6-1212-anti-gaming-proof-suite"><img src="https://img.shields.io/badge/Anti--Gaming_Proofs-12%2F12_PASS-10B981?style=flat-square" alt="12/12 Anti-Gaming Pass" /></a>
+  <a href="#6-1212-anti-gaming-proof-suite"><img src="https://img.shields.io/badge/Anti--Gaming_Proofs-20%2F20_PASS-10B981?style=flat-square" alt="20/20 Tests Pass" /></a>
   <a href="#4-protocol-design--5050-dual-mechanism-scoring"><img src="https://img.shields.io/badge/Bittensor_v11-50%2F50_Blue%2FRed_+_CRv4-FF3B5C?style=flat-square" alt="Bittensor v11 Dual Mech" /></a>
   <a href="contracts/FiligreeRegistry.sol"><img src="https://img.shields.io/badge/Subtensor_EVM-FiligreeRegistry.sol-F59E0B?style=flat-square&logo=solidity" alt="Subtensor EVM" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <strong>Live Explorer &amp; Gateway UI:</strong> <a href="https://filigree-subnet.vercel.app/">https://filigree-subnet.vercel.app/</a> &nbsp;·&nbsp;
+  <strong>Finney Testnet:</strong> <code>NetUID 779</code> (CRv4 · 50/50 Dual Mech · 6 Live Neurons) &nbsp;·&nbsp;
+  <strong>Live Explorer &amp; Gateway UI (12 Languages):</strong> <a href="https://filigree-subnet.vercel.app/">https://filigree-subnet.vercel.app/</a> &nbsp;·&nbsp;
   <strong>Demo Video (2m50s, 1080p):</strong> <a href="https://youtu.be/5Yy-TyuHIQM">https://youtu.be/5Yy-TyuHIQM</a>
 </p>
 
@@ -147,7 +149,7 @@ All numbers below are **measured directly on Apple M4 CPU** from real runs of th
 
 ## 6. 12/12 Anti-Gaming Proof Suite
 
-Run `pytest tests/test_anti_gaming.py -v` to verify all 12 adversarial defenses live (**17/17 total tests pass in < 2 seconds**):
+Run `pytest tests/ -v` to verify all 12 adversarial defenses, Rust SSIM parity, sr25519 Axon auth, FastAPI gateway endpoints, and EVM contract checks (**20/20 total tests pass in ~3–4 seconds**):
 
 | ID | Attack / Exploit Scenario | Deterministic Enforcement | Verified Result |
 |---|---|---|---|
@@ -174,15 +176,18 @@ uv venv --python 3.11 && source .venv/bin/activate
 uv pip install -e ".[ml,chain,evm,dev]"
 cd core && maturin develop --release && cd ..
 
-# 2. Replay an epoch receipt (verifies Drand BLS12-381 signature, 64-bit payload, Rust core & L1 weight diff)
-filigree verify-receipt --receipt receipts/local_epoch_010.json
+# 2. Replay a LIVE Finney Testnet NetUID 779 epoch receipt (verifies Drand BLS12-381 signature,
+#    64-bit payload derivation, Rust core L1 diff == 0.000000, live SN779 chain & Subtensor EVM anchor)
+filigree verify-receipt --receipt receipts/testnet_epoch_003.json --check-chain
 
 # Expected output:
-# [OK] NetUID: local-sim | Network: local-sim | CRv4: ENABLED | Mechs: 2 (50/50)
-# [OK] Drand Round #35100496: BLS12-381 Quicknet signature & randomness verified
+# [OK] NetUID: 779 | Network: finney-testnet | CRv4: ENABLED | Mechs: 2 (50/50)
+# [OK] Drand Round #35123343: BLS12-381 Quicknet signature & randomness verified -> Payload: 0x9D8A31DC3A295CA1
 # [OK] Drand->64-bit Payload Derivation Match: True
-# [OK] Deterministic Verifier Backend: rust
+# [OK] Deterministic Verifier Backend: rust (Recorded Core Latency: 2.854 ms/image)
 # [OK] Recomputed Weights vs Receipt: Blue L1 Diff = 0.000000 | Red L1 Diff = 0.000000
+# [CHAIN] NetUID 779 live on Finney Testnet (block=8735776, neurons=6)
+# [EVM]   Anchored by 0x38f96C22e94d235585c0E40116C6E569b44D8579 at ts=1798173516
 
 # 3. Run all 12 anti-gaming proofs + Rust parity + EVM contract tests
 pytest tests/ -v
@@ -193,13 +198,17 @@ filigree bench --iterations 200
 
 ---
 
-## 8. Obsidian Forensics Web Dashboard
+## 8. Production Subnet Explorer & 12-Language Gateway UI
 
 **Live Production URL:** https://filigree-subnet.vercel.app/
 
-The interactive dashboard (`web/`) implements the dark forensic inspector with draggable split-view comparison, toggleable cyan optical frequency grids, crimson-amber pixel tamper heatmaps, 4-card live telemetry charts, 64-bit LED payload matrices, and a 100% client-side **"Drop Your Photo" Lab**:
+The production Subnet Explorer & Gateway Console (`web/`) implements a clean zero-mock architecture supporting **12 languages** (default English, plus Simplified/Traditional Chinese, Japanese, Korean, French, German, Spanish, Portuguese, Italian, Russian, and Arabic with full RTL layout). It displays verified `NetUID 779` forensic telemetry, draggable split-view inspection, toggleable cyan optical frequency grids, crimson-amber pixel tamper heatmaps, 4-card arena charts, 64-bit LED payload matrices, and a live **Production Gateway Console** that routes real embed/verify requests to the FastAPI backend (`filigree serve-api`):
 
 ```bash
+# Start the production FastAPI Gateway backend (real Rust core + TrustMark Q + Localized Filigree + EVM lookup)
+filigree serve-api --host 0.0.0.0 --port 8000
+
+# Start the 12-language Next.js Explorer & Gateway Console
 cd web
 npm install
 npm run dev   # http://localhost:3000 (or `npm run build` for static Vercel export)
@@ -229,14 +238,22 @@ python neurons/validator.py --netuid <NETUID> --network test \
 
 | On-Chain Evidence Artifact | Status / Verified Value |
 |---|---|
-| **Live Forensic Dashboard** | https://filigree-subnet.vercel.app/ |
+| **Live Finney Testnet Subnet (`NetUID`)** | **`NetUID 779`** — Registered at block `#8735639` (`register_network` tx: `0x01ec7be78b5758750559d93dc3f06909b9b9d6b5b23f6882123ea6007aa5aa17`) |
+| **On-Chain Subnet Identity (`SubnetIdentitiesV3`)** | **`FILIGREE`** (`set_subnet_identity` tx: `0x2cdf12b590ad2252854c39778c60dce5e33f299f71fb1827a19e3e9e0d205ebf`) |
+| **CRv4 Timelock Weights Enabled** | **`True` (CRv4)** (`sudo_set_commit_reveal_weights_enabled` tx: `0x5ca292a1c1aa853fdf371460b5dec59c26661cda903ca37649d5a53c4053b805`) |
+| **Dual Mechanisms (50/50 Blue/Red Split)** | **`MechanismCountCurrent = 2`**, **`MechanismEmissionSplit = [32768, 32767]`**, `MaxAllowedUids = 128` (txs: `0x9b6c8b3a...8037`, `0x2301f967...9caf`, `0x2e5b36da...60c4`) |
+| **Active Emissions & 6 Live Neurons (`UID 0–5`)** | `FirstEmissionBlockNumber = 8735699` (`start_call`: `0xa5acd452...1214`), `validator_hk` UID 0 staked `0.25 tTAO` (`0x34ab5c17...bc44`), 5 Blue/Red miners registered (`UID 1–5`, see `receipts/finney_testnet_live.json`) |
+| **Live CRv4 Blue Weights (`mechid=0`)** | **Block `8735766-0006` (`Success`)** — `commit_timelocked_mechanism_weights(netuid=779, mecid=0)` (`receipts/testnet_epoch_003.json`) |
+| **Live CRv4 Red Weights (`mechid=1`)** | **Block `8735771-0008` (`Success`)** — `commit_timelocked_mechanism_weights(netuid=779, mecid=1)` (`receipts/testnet_epoch_003.json`) |
+| **Live Explorer & 12-Language Gateway UI** | https://filigree-subnet.vercel.app/ |
 | **Bittensor SDK Target** | `bittensor v11.3.17` (`SetMechanismCount(2)`, `CommitWeights` CRv4, `SetChannelCommitment`) |
 | **Subtensor EVM Contract (`FiligreeRegistry.sol`, Chain 945)** | **`0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6`** (Deploy Tx: `0x63c84fe01f417b9f7f54300c3f14fb3b07496e486fae98c0a9c97273daebb02b`) |
+| **Live C2PA Soft-Binding Anchor — `testnet_epoch_003` (`0x9D8A31DC3A295CA1`)** | `0x8171afa8f119ad5a68708de664edad7ff615d5ed9488fa0afcaf0322ee84d7b5` |
 | **Live C2PA Soft-Binding Anchor — Case 1 (`0x1D59A3935546A162`)** | `0x737f05c3385e5dc8527c08c869dd316bbf207b5a53cc7a6b3f1215e8dd8c61f6` |
 | **Live C2PA Soft-Binding Anchor — Case 2 (`0xD65F51EEFFB39328`)** | `0xeed8f2360a83f542ac48a2e9d8e4170ebed8d7abc4e691dcaa57644776a138a8` |
 | **Live C2PA Soft-Binding Anchor — Case 3 (`0x362F17895F4B856D`)** | `0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a` |
-| **Finney Testnet Owner Coldkey** | `5DyyTMCTFscPWANRdqX555HzJnYiwTB4cWx2yqdWjEDZ3543` (funded; awaiting global 720-block `NetworkRateLimit` unlock at block `#8731319`) |
-| **Live Drand Quicknet Beacon Verified** | Round `#35100496` (BLS12-381 pairing verified in `receipts/local_epoch_010.json`) |
+| **Finney Testnet Owner Coldkey** | `5DyyTMCTFscPWANRdqX555HzJnYiwTB4cWx2yqdWjEDZ3543` |
+| **Live Drand Quicknet Beacons Verified** | Round `#35123343` (`receipts/testnet_epoch_003.json`) & `#35100496` (`receipts/local_epoch_010.json`) |
 
 ---
 

@@ -37,7 +37,8 @@ export default function ArenaPanel({ arena, chain, t }: Props) {
     setTimeout(() => setCopiedCmd(null), 1800);
   };
 
-  const verifyCmd = `uv run filigree verify-receipt --receipt receipts/local_epoch_${String(rec.epoch).padStart(3, "0")}.json --check-chain`;
+  const verifyPrefix = rec.network === "finney-testnet" ? "testnet" : "local";
+  const verifyCmd = `uv run filigree verify-receipt --receipt receipts/${verifyPrefix}_epoch_${String(rec.epoch).padStart(3, "0")}.json --check-chain`;
   const pytestCmd = `uv run pytest tests/test_anti_gaming.py -v`;
 
   return (
@@ -257,6 +258,18 @@ export default function ArenaPanel({ arena, chain, t }: Props) {
                 <span className="text-slate-500">Red u16 Weights</span>
                 <span>[{rec.weights.red.u16.join(", ")}]</span>
               </div>
+              {rec.on_chain?.blue_crv4_commit_tx && (
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Blue CRv4 Commit (mechid=0)</span>
+                  <span className="text-[#00E5FF]">{rec.on_chain.blue_crv4_commit_tx}</span>
+                </div>
+              )}
+              {rec.on_chain?.red_crv4_commit_tx && (
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Red CRv4 Commit (mechid=1)</span>
+                  <span className="text-[#FF3B5C]">{rec.on_chain.red_crv4_commit_tx}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

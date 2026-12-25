@@ -1,20 +1,42 @@
 {
   "network": "finney-testnet",
-  "status": "evm-live-subnet-queued",
-  "netuid": null,
-  "target_unlock_block": 8731319,
+  "status": "live",
+  "netuid": 779,
+  "registered_block": 8735639,
+  "first_emission_block": 8735699,
+  "subnetwork_n": 6,
   "crv4_enabled": true,
   "mechanism_count": 2,
-  "mechanism_split": [50, 50],
+  "mechanism_split": [
+    50,
+    50
+  ],
   "evm_registry_contract": "0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6",
   "evm_deploy_tx": "0x63c84fe01f417b9f7f54300c3f14fb3b07496e486fae98c0a9c97273daebb02b",
   "evm_chain_id": 945,
   "evm_anchors": {
     "social-wash": "0x737f05c3385e5dc8527c08c869dd316bbf207b5a53cc7a6b3f1215e8dd8c61f6",
     "local-tamper": "0xeed8f2360a83f542ac48a2e9d8e4170ebed8d7abc4e691dcaa57644776a138a8",
-    "red-blue-duel": "0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a"
+    "red-blue-duel": "0x2df379de168af51481cba4361f6433e5ee13b2d8663559743abd15f6e3cd221a",
+    "testnet_epoch_003": "8171afa8f119ad5a68708de664edad7ff615d5ed9488fa0afcaf0322ee84d7b5"
+  },
+  "finney_extrinsics": {
+    "register_network": "0x01ec7be78b5758750559d93dc3f06909b9b9d6b5b23f6882123ea6007aa5aa17",
+    "enable_crv4": "0x5ca292a1c1aa853fdf371460b5dec59c26661cda903ca37649d5a53c4053b805",
+    "trim_max_uids_128": "0x9b6c8b3a59efd41457578811a35d42f55212f81b24d95131fea3074286ee8037",
+    "set_mechanism_count_2": "0x2301f9675ead986ab35a388e21fd007ba166d078613a2c5823c2214d09509caf",
+    "set_mechanism_split_50_50": "0x2e5b36da49ab9cbfb2a09cced2640c25edbd41cb899b62e9908d8e71f57a60c4",
+    "set_subnet_identity": "0x2cdf12b590ad2252854c39778c60dce5e33f299f71fb1827a19e3e9e0d205ebf",
+    "start_call": "0xa5acd4525a8d4e9f1ffa712082948c3a7d68ed7356b8f28fbe50502321261214",
+    "stake_validator": "0x34ab5c1755a7f0d81e65d145e03f253538fb0d6d80db318971ebe4d36702bc44",
+    "register_blue_weak_hk": "0xca297cf55dd0527bf4004c9af3a12e617405ac47309ac5ce8694fc8d70758962",
+    "register_blue_local_hk": "0xbdd89f3e1ac86a01cbb06686bbd7e1f5542b07d60904ab3a706ba2618cff00fc",
+    "register_blue_sota_hk": "0x948ac898084ffbabb0a7fb426638de08f08694275cfad8f7861cc527e2c02db2",
+    "register_red_adv_hk": "0xa26db69daa2f7b967747643950af67edbdb1c0cffb24fc9ded8783ef1d962071",
+    "register_red_waves_hk": "0x248f2eb97b606ea9024601b14b2ee8c08b7f69231688a4cb0b2807936c0d80bd",
+    "restore_burn_half_life_360": "0xebcf27c9a0e7af0010fb4e514b4758ee18f098ac7800f824bab398b5987d1a21"
   },
   "drand_chain": "quicknet",
-  "drand_latest_round": 35100496,
-  "note": "FiligreeRegistry.sol is live on Subtensor EVM Testnet (Chain 945) with all 3 CC0 case payloads anchored on-chain. Finney Testnet NetUID auto-registers at global NetworkRateLimit unlock block #8731319."
+  "drand_latest_round": 35123343,
+  "note": "FILIGREE is LIVE on Bittensor Finney Testnet NetUID 779 (CRv4 enabled, 50/50 dual mechanisms [32768, 32767], 6 active neurons UID 0-5, on-chain SubnetIdentitiesV3) and Subtensor EVM Chain 945."
 }

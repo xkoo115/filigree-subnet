@@ -185,9 +185,15 @@ def verify_receipt(
                 cc = FiligreeChainClient(network="test", netuid=rec.netuid)
                 info = cc.subnet_status()
                 chain_checked = True
+                extras = []
+                if info.get("crv4_enabled") is not None:
+                    extras.append(f"CRv4={'ON' if info['crv4_enabled'] else 'OFF'}")
+                if info.get("mechanism_count") is not None:
+                    extras.append(f"mechs={info['mechanism_count']}")
+                extra_s = f", {', '.join(extras)}" if extras else ""
                 chain_msg = (
                     f"NetUID {rec.netuid} live on Finney Testnet "
-                    f"(block={info.get('block')}, neurons={info.get('n_neurons')})"
+                    f"(block={info.get('block')}, neurons={info.get('n_neurons')}{extra_s})"
                 )
             except Exception as exc:
                 chain_msg = f"Chain check error: {exc}"

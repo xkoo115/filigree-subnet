@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "epoch": 3,
+  "network": "finney-testnet",
+  "netuid": 779,
+  "block": 8735763,
+  "crv4_enabled": true,
+  "mechanism_split": [
+    0.5,
+    0.5
+  ],
+  "drand": {
+    "round": 35123343,
+    "randomness": "e425349e24d4eb22a6eadee6214c5abb5df9117b63b46d5c1c875b45713ec48b",
+    "signature": "b062a7ba641f30f8b3cd0f323de11e12d3e2979883c2bdaf62c34eb0bb27b4b01043f081f58796e76818711f980e4f11",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "source": "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public"
+  },
+  "payload_hex": "0x9D8A31DC3A295CA1",
+  "metrics_backend": "rust",
+  "verifier_latency_ms": 2.854,
+  "blue_max_decode_ms": 100.0,
+  "blue_miners": [
+    {
+      "uid": 1,
+      "hotkey": "5HbKSDJVsph9Upy4pi2kX9SYzmsMUYiV9qAMjX3cYNANrsis",
+      "mechid": 0,
+      "model": "dwtdct",
+      "decoder_bundle_hash": "1a42c51c116017be80156fed6994f3d91cefc6f94f0f4776473ccabab2408c36",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 45.202,
+        "ssim": 0.995659,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 4.964,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 0.96875,
+          "crop30": 0.46875,
+          "gaussian_blur": 1.0,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 0.375,
+          "5": 0.953125
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 1,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.7875,
+        "r_adv": 0.177165,
+        "l_tamper": 0.0,
+        "q_bonus": 0.7202,
+        "raw_score": 0.418511,
+        "sybil_factor": 1.0,
+        "final_score": 0.418511
+      }
+    },
+    {
+      "uid": 2,
+      "hotkey": "5CK5VdJkYzA5DZgZNUJ1eBxqMfdbSC58Wwcom8W48pmnEz5Q",
+      "mechid": 0,
+      "model": "filigree_local",
+      "decoder_bundle_hash": "da8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
+      "supports_localization": true,
+      "metrics": {
+        "psnr": 39.2995,
+        "ssim": 0.980888,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 2.242,
+        "clean_bit_acc": 0.828125,
+        "waves_bit_accs": {
+          "jpeg50": 0.734375,
+          "crop30": 0.53125,
+          "gaussian_blur": 0.796875,
+          "resize75": 0.796875,
+          "color_jitter": 0.828125
+        },
+        "adv_bit_accs": {
+          "4": 0.8125,
+          "5": 0.71875
+        },
+        "tamper_iou": 0.413696,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 2,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.475,
+        "r_adv": 0.588345,
+        "l_tamper": 0.413696,
+        "q_bonus": 0.12995,
+        "raw_score": 0.476637,
+        "sybil_factor": 1.0,
+        "final_score": 0.476637
+      }
+    },
+    {
+      "uid": 3,
+      "hotkey": "5HHZSyh2EmkJgKM88vYgj5T8YraNiqpKz4LXpFdDcdYLGrpN",
+      "mechid": 0,
+      "model": "trustmark_q",
+      "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 41.129,
+        "ssim": 0.993588,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 11.804,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 1.0,
+          "crop30": 1.0,
+          "gaussian_blur": 1.0,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 1.0,
+          "5": 1.0
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 3,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 1.0,
+        "r_adv": 1.0,
+        "l_tamper": 0.0,
+        "q_bonus": 0.3129,
+        "raw_score": 0.78129,
+        "sybil_factor": 1.0,
+        "final_score": 0.78129
+      }
+    }
+  ],
+  "red_miners": [
+    {
+      "uid": 4,
+      "hotkey": "5CcBb2NwQsgQeyHbCCB9hqgHC9C4SKZAVnfmcQUf8fsUnkbG",
+      "mechid": 1,
+      "model": "red_freq_erasure",
+      "params": {
+        "jpeg_q": 65,
+        "blur_sigma": 0.45,
+        "noise_std": 1.2
+      },
+      "metrics": {
+        "psnr": 38.8206,
+        "ssim": 0.989705,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 1.0,
+          "2": 0.03125,
+          "3": 0.0
+        },
+        "novelty": 1.0,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 4,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 0.172661,
+        "stealth": 0.89705,
+        "novelty": 1.0,
+        "final_score": 0.353758
+      }
+    },
+    {
+      "uid": 5,
+      "hotkey": "5Gv8WtD7YBYy9NqigENNJrKT4uFKv6hjD6rjPrDShT25TcFw",
+      "mechid": 1,
+      "model": "red_waves_composite",
+      "params": {
+        "bilateral": true,
+        "jpeg_q": 62,
+        "psnr": 31.026,
+        "ssim": 0.9649
+      },
+      "metrics": {
+        "psnr": 30.9437,
+        "ssim": 0.960709,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 0.09375,
+          "2": 0.21875,
+          "3": 0.0
+        },
+        "novelty": 0.990978,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 5,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 0.105277,
+        "stealth": 0.60709,
+        "novelty": 0.990978,
+        "final_score": 0.228648
+      }
+    }
+  ],
+  "prior_red_weights": {
+    "4": 0.399006,
+    "5": 0.096957
+  },
+  "prior_blue_scores": {
+    "1": 0.482014,
+    "2": 0.774803,
+    "3": 0.78843
+  },
+  "weights": {
+    "blue": {
+      "mechid": 0,
+      "uids": [
+        1,
+        2,
+        3
+      ],
+      "float": [
+        0.24964299,
+        0.28431532,
+        0.46604169
+      ],
+      "u16": [
+        16360,
+        18633,
+        30542
+      ]
+    },
+    "red": {
+      "mechid": 1,
+      "uids": [
+        4,
+        5
+      ],
+      "float": [
+        0.60740789,
+        0.39259211
+      ],
+      "u16": [
+        39806,
+        25729
+      ]
+    }
+  },
+  "on_chain": {
+    "netuid": 779,
+    "evm_registry_address": "0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6",
+    "evm_chain_id": 945,
+    "blue_crv4_commit_tx": "8735766-0006",
+    "blue_crv4_message": "Success",
+    "red_crv4_commit_tx": "8735771-0008",
+    "red_crv4_message": "Success",
+    "evm_anchor_tx": "8171afa8f119ad5a68708de664edad7ff615d5ed9488fa0afcaf0322ee84d7b5"
+  },
+  "git_commit": "8bf613c",
+  "created_at": "2026-12-25T04:36:37.134383+00:00"
+}

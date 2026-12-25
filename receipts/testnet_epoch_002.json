@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "epoch": 2,
+  "network": "finney-testnet",
+  "netuid": 779,
+  "block": 8735763,
+  "crv4_enabled": true,
+  "mechanism_split": [
+    0.5,
+    0.5
+  ],
+  "drand": {
+    "round": 35123341,
+    "randomness": "cb5ee96d4bdb8e931ffd0d879e7b83c3ce355b84cb93f51772aa65e75a162b3a",
+    "signature": "b6d054e236e323c0f10fe65582a5df01546bc39ea3f27ae1cce1c37fbca5d470736db0f2407753b55862a48f07e655c7",
+    "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+    "source": "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public"
+  },
+  "payload_hex": "0xA3F54B825802A225",
+  "metrics_backend": "rust",
+  "verifier_latency_ms": 2.826,
+  "blue_max_decode_ms": 100.0,
+  "blue_miners": [
+    {
+      "uid": 1,
+      "hotkey": "5HbKSDJVsph9Upy4pi2kX9SYzmsMUYiV9qAMjX3cYNANrsis",
+      "mechid": 0,
+      "model": "dwtdct",
+      "decoder_bundle_hash": "1a42c51c116017be80156fed6994f3d91cefc6f94f0f4776473ccabab2408c36",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 46.0514,
+        "ssim": 0.995535,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 4.727,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 0.96875,
+          "crop30": 0.484375,
+          "gaussian_blur": 1.0,
+          "resize75": 0.984375,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 0.4375,
+          "5": 1.0
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 1,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.78125,
+        "r_adv": 0.320155,
+        "l_tamper": 0.0,
+        "q_bonus": 0.80514,
+        "raw_score": 0.482014,
+        "sybil_factor": 1.0,
+        "final_score": 0.482014
+      }
+    },
+    {
+      "uid": 2,
+      "hotkey": "5CK5VdJkYzA5DZgZNUJ1eBxqMfdbSC58Wwcom8W48pmnEz5Q",
+      "mechid": 0,
+      "model": "filigree_local",
+      "decoder_bundle_hash": "da8f752144c505beab9403a0e80206a82a746ffc0cc584a975c93e30e4c7664a",
+      "supports_localization": true,
+      "metrics": {
+        "psnr": 38.7316,
+        "ssim": 0.975587,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 2.196,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 0.984375,
+          "crop30": 0.59375,
+          "gaussian_blur": 0.984375,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 1.0,
+          "5": 0.96875
+        },
+        "tamper_iou": 0.57827,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 2,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 0.825,
+        "r_adv": 0.97999,
+        "l_tamper": 0.57827,
+        "q_bonus": 0.07316,
+        "raw_score": 0.774803,
+        "sybil_factor": 1.0,
+        "final_score": 0.774803
+      }
+    },
+    {
+      "uid": 3,
+      "hotkey": "5HHZSyh2EmkJgKM88vYgj5T8YraNiqpKz4LXpFdDcdYLGrpN",
+      "mechid": 0,
+      "model": "trustmark_q",
+      "decoder_bundle_hash": "d2f1c17c33c3b98388ff832937ef6330bbe722f4310ed43e56a9a8ace7c97970",
+      "supports_localization": false,
+      "metrics": {
+        "psnr": 41.843,
+        "ssim": 0.993346,
+        "lpips": null,
+        "fpr": 0.0,
+        "decode_ms": 15.083,
+        "clean_bit_acc": 1.0,
+        "waves_bit_accs": {
+          "jpeg50": 1.0,
+          "crop30": 1.0,
+          "gaussian_blur": 1.0,
+          "resize75": 1.0,
+          "color_jitter": 1.0
+        },
+        "adv_bit_accs": {
+          "4": 1.0,
+          "5": 1.0
+        },
+        "tamper_iou": 0.0,
+        "payload_valid": true
+      },
+      "breakdown": {
+        "uid": 3,
+        "gate_quality": true,
+        "gate_fpr": true,
+        "gate_latency": true,
+        "gate_payload": true,
+        "passed_all_gates": true,
+        "r_waves": 1.0,
+        "r_adv": 1.0,
+        "l_tamper": 0.0,
+        "q_bonus": 0.3843,
+        "raw_score": 0.78843,
+        "sybil_factor": 1.0,
+        "final_score": 0.78843
+      }
+    }
+  ],
+  "red_miners": [
+    {
+      "uid": 4,
+      "hotkey": "5CcBb2NwQsgQeyHbCCB9hqgHC9C4SKZAVnfmcQUf8fsUnkbG",
+      "mechid": 1,
+      "model": "red_freq_erasure",
+      "params": {
+        "jpeg_q": 65,
+        "blur_sigma": 0.45,
+        "noise_std": 1.2
+      },
+      "metrics": {
+        "psnr": 40.1354,
+        "ssim": 0.988498,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 1.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "novelty": 1.0,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 4,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 0.237015,
+        "stealth": 0.88498,
+        "novelty": 1.0,
+        "final_score": 0.399006
+      }
+    },
+    {
+      "uid": 5,
+      "hotkey": "5Gv8WtD7YBYy9NqigENNJrKT4uFKv6hjD6rjPrDShT25TcFw",
+      "mechid": 1,
+      "model": "red_waves_composite",
+      "params": {
+        "bilateral": true,
+        "jpeg_q": 62,
+        "psnr": 30.656,
+        "ssim": 0.9412
+      },
+      "metrics": {
+        "psnr": 30.5798,
+        "ssim": 0.938877,
+        "lpips": null,
+        "efficacy_by_blue": {
+          "1": 0.0,
+          "2": 0.0625,
+          "3": 0.0
+        },
+        "novelty": 0.99752,
+        "commit_valid": true
+      },
+      "breakdown": {
+        "uid": 5,
+        "gate_usable": true,
+        "gate_commit": true,
+        "passed_all_gates": true,
+        "weighted_efficacy": 7e-06,
+        "stealth": 0.38877,
+        "novelty": 0.99752,
+        "final_score": 0.096957
+      }
+    }
+  ],
+  "prior_red_weights": {
+    "4": 0.34658,
+    "5": 0.163213
+  },
+  "prior_blue_scores": {
+    "1": 0.452562,
+    "2": 0.0,
+    "3": 0.811924
+  },
+  "weights": {
+    "blue": {
+      "mechid": 0,
+      "uids": [
+        1,
+        2,
+        3
+      ],
+      "float": [
+        0.2356752,
+        0.37883102,
+        0.38549378
+      ],
+      "u16": [
+        15445,
+        24827,
+        25263
+      ]
+    },
+    "red": {
+      "mechid": 1,
+      "uids": [
+        4,
+        5
+      ],
+      "float": [
+        0.80450759,
+        0.19549241
+      ],
+      "u16": [
+        52723,
+        12812
+      ]
+    }
+  },
+  "on_chain": {
+    "netuid": 779,
+    "evm_registry_address": "0x81e8cC9e4DFC872545E1a57562F3ae345cC200b6",
+    "evm_chain_id": 945
+  },
+  "git_commit": "8bf613c",
+  "created_at": "2026-12-25T04:36:30.436707+00:00"
+}

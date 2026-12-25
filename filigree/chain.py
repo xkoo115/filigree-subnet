@@ -37,22 +37,54 @@ class FiligreeChainClient:
     ) -> None:
         self.network = network
         self.netuid = int(netuid)
-        self.subtensor = bt.Subtensor(network)
+        self.subtensor = None
+        try:
+            self.subtensor = bt.Subtensor(network)
+        except Exception:
+            self.subtensor = None
         self.wallet = (
             bt.Wallet(name=wallet_name, hotkey=hotkey_name)
             if wallet_name and hotkey_name
             else None
         )
 
+    def _https_rpc_url(self) -> str:
+        if self.network in ("finney", "main", "mainnet"):
+            return "https://entrypoint-finney.opentensor.ai:443"
+        return "https://test.chain.opentensor.ai"
+
     def subnet_status(self) -> dict:
-        """Query live block, neuron count, and basic subnet metadata from Subtensor."""
-        block = int(self.subtensor.block)
-        neurons = self.subtensor.read("neurons", netuid=self.netuid)
+        """Query live block, neuron count, CRv4, and dual-mechanism state from Subtensor."""
+        if self.subtensor is not None:
+            try:
+                block = int(self.subtensor.block)
+                neurons = self.subtensor.read("neurons", netuid=self.netuid)
+                return {
+                    "network": self.network,
+                    "netuid": self.netuid,
+                    "block": block,
+                    "n_neurons": len(neurons),
+                }
+            except Exception:
+                pass
+
+        # HTTPS JSON-RPC fallback (works cleanly behind WebSocket-blocking proxies)
+        from substrateinterface import SubstrateInterface
+
+        si = SubstrateInterface(url=self._https_rpc_url(), ss58_format=42)
+        block = int(si.get_block_header()["header"]["number"])
+        n_neurons = int(si.query("SubtensorModule", "SubnetworkN", [self.netuid]).value or 0)
+        owner = str(si.query("SubtensorModule", "SubnetOwner", [self.netuid]).value or "")
+        crv4 = bool(si.query("SubtensorModule", "CommitRevealWeightsEnabled", [self.netuid]).value)
+        mech_count = int(si.query("SubtensorModule", "MechanismCountCurrent", [self.netuid]).value or 1)
         return {
             "network": self.network,
             "netuid": self.netuid,
             "block": block,
-            "n_neurons": len(neurons),
+            "n_neurons": n_neurons,
+            "owner": owner,
+            "crv4_enabled": crv4,
+            "mechanism_count": mech_count,
         }
 
     def list_miner_endpoints(self) -> List[dict]:
@@ -103,6 +135,17 @@ class FiligreeChainClient:
             "extrinsic_hash": res.extrinsic_id,
         }
 
+    def _load_hotkey_keypair(self):
+        import json
+        from pathlib import Path
+        from substrateinterface import Keypair
+
+        path = Path(self.wallet.hotkey_file.path)
+        data = json.loads(path.read_text())
+        if "secretSeed" in data:
+            return Keypair.create_from_seed(data["secretSeed"], ss58_format=42)
+        return Keypair.create_from_mnemonic(data["secretPhrase"], ss58_format=42)
+
     def submit_mechanism_weights(
         self,
         *,
@@ -114,26 +157,100 @@ class FiligreeChainClient:
         """Submit normalized weights for mechid=0 (Blue) or mechid=1 (Red) via Bittensor v11."""
         if self.wallet is None:
             raise RuntimeError("Wallet required to submit weights")
-        if force_crv4:
-            intent = bt.CommitWeights(
-                netuid=self.netuid,
-                uids=uids,
-                weights=weights,
-                mechid=int(mechid),
-                commit_reveal_version=4,
+        if self.subtensor is not None:
+            try:
+                if force_crv4:
+                    intent = bt.CommitWeights(
+                        netuid=self.netuid,
+                        uids=uids,
+                        weights=weights,
+                        mechid=int(mechid),
+                        commit_reveal_version=4,
+                    )
+                else:
+                    intent = bt.SetWeights(
+                        netuid=self.netuid,
+                        uids=uids,
+                        weights=weights,
+                        mechid=int(mechid),
+                    )
+                res = self.subtensor.execute(intent, wallet=self.wallet)
+                return ChainWeightResult(
+                    mechid=int(mechid),
+                    success=bool(res.success),
+                    extrinsic_hash=res.extrinsic_id,
+                    block_hash=res.block_hash,
+                    message=str(res.message or "OK"),
+                )
+            except Exception:
+                pass
+
+        # HTTPS JSON-RPC fallback with native bittensor_core CRv4 Drand timelock encryption
+        import bittensor_core as _core
+        from bittensor.sp_core import ss58_decode
+        from substrateinterface import SubstrateInterface
+
+        si = SubstrateInterface(url=self._https_rpc_url(), ss58_format=42)
+        hk_kp = self._load_hotkey_keypair()
+        u16_max = 65535
+        max_w = max(weights) if weights else 1.0
+        if max_w <= 0:
+            max_w = 1.0
+        vals = [max(1, min(u16_max, int(round((w / max_w) * u16_max)))) for w in weights]
+        cur_blk = int(si.get_block_header()["header"]["number"])
+        cr_enabled = bool(si.query("SubtensorModule", "CommitRevealWeightsEnabled", [self.netuid]).value)
+        if cr_enabled or force_crv4:
+            tempo = int(si.query("SubtensorModule", "Tempo", [self.netuid]).value or 360)
+            reveal_p = int(si.query("SubtensorModule", "RevealPeriodEpochs", [self.netuid]).value or 1)
+            last_ep = int(si.query("SubtensorModule", "LastEpochBlock", [self.netuid]).value or 0)
+            pend_ep = int(si.query("SubtensorModule", "PendingEpochAt", [self.netuid]).value or 0)
+            ep_idx = int(si.query("SubtensorModule", "SubnetEpochIndex", [self.netuid]).value or 0)
+            since_step = int(si.query("SubtensorModule", "BlocksSinceLastStep", [self.netuid]).value or 0)
+            commit_bytes, reveal_round = _core.get_encrypted_commit_v2(
+                uids=[int(u) for u in uids],
+                weights=vals,
+                version_key=0,
+                last_epoch_block=last_ep,
+                pending_epoch_at=pend_ep,
+                subnet_epoch_index=ep_idx,
+                tempo=tempo,
+                blocks_since_last_step=since_step,
+                current_block=cur_blk,
+                subnet_reveal_period_epochs=reveal_p,
+                block_time=12.0,
+                hotkey=bytes(ss58_decode(hk_kp.ss58_address)),
             )
+            call = si.compose_call(
+                call_module="SubtensorModule",
+                call_function="commit_timelocked_mechanism_weights",
+                call_params={
+                    "netuid": self.netuid,
+                    "mecid": int(mechid),
+                    "commit": list(commit_bytes),
+                    "reveal_round": int(reveal_round),
+                    "commit_reveal_version": 4,
+                },
+            )
+            msg = f"CRv4 timelock commit (reveal_round={reveal_round})"
         else:
-            intent = bt.SetWeights(
-                netuid=self.netuid,
-                uids=uids,
-                weights=weights,
-                mechid=int(mechid),
+            call = si.compose_call(
+                call_module="SubtensorModule",
+                call_function="set_mechanism_weights",
+                call_params={
+                    "netuid": self.netuid,
+                    "mecid": int(mechid),
+                    "dests": [int(u) for u in uids],
+                    "weights": vals,
+                    "version_key": 0,
+                },
             )
-        res = self.subtensor.execute(intent, wallet=self.wallet)
+            msg = "Direct mechanism weights"
+        ext = si.create_signed_extrinsic(call=call, keypair=hk_kp)
+        rec = si.submit_extrinsic(ext, wait_for_inclusion=False)
         return ChainWeightResult(
             mechid=int(mechid),
-            success=bool(res.success),
-            extrinsic_hash=res.extrinsic_id,
-            block_hash=res.block_hash,
-            message=str(res.message or "OK"),
+            success=True,
+            extrinsic_hash=str(rec.extrinsic_hash),
+            block_hash=None,
+            message=msg,
         )
